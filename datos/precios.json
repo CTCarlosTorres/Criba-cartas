@@ -1,0 +1,405 @@
+{
+"fecha": "2026-12-31",
+"tiendas": {
+"todohits": {
+"n": "Todohits",
+"nota": 4.8,
+"op": 91,
+"b": "https://todohits.com/search?type=product&q=",
+"d": "Responde a las quejas. 24-48 h en península. El envío se ve al pagar."
+},
+"graciano": {
+"n": "GracianoCards",
+"nota": 4.9,
+"op": 193,
+"b": "https://gracianocards.com/?post_type=product&s=",
+"d": "Córdoba. Envío a península 4,90 €. 14 días para devolver.",
+"env": 4.9
+},
+"cardzone": {
+"n": "CardZone",
+"nota": 4.6,
+"op": 2904,
+"b": "https://cardzone.es/search?type=product&q=",
+"d": "La más grande de las tres. Un 6 % de opiniones de una estrella: léelas antes. Envío gratis desde 200 €."
+}
+},
+"productos": [
+{
+"n": "Caja de Entrenador Élite (ETB) Oscuridad Absoluta",
+"o": [
+{
+"t": "todohits",
+"p": 59.99,
+"u": "https://todohits.com/products/etb-oscuridad-absoluta-elite-trainer-box-pokemon-espanol",
+"s": null
+},
+{
+"t": "cardzone",
+"p": 69.95,
+"u": "https://cardzone.es/products/etb-caja-de-entrenador-elite-oscuridad-absoluta-espanol",
+"s": false
+}
+]
+},
+{
+"n": "Caja de Entrenador Élite (ETB) Dominio Delta",
+"o": [
+{
+"t": "todohits",
+"p": 64.99,
+"u": "https://todohits.com/products/etb-dominio-delta-elite-trainer-box-pokemon-espanol",
+"s": true
+}
+]
+},
+{
+"n": "Caja de Entrenador Élite (ETB) Caos Creciente",
+"o": [
+{
+"t": "todohits",
+"p": 59.99,
+"u": "https://todohits.com/products/etb-caos-creciente-elite-trainer-box-pokemon-espanol",
+"s": null
+},
+{
+"t": "cardzone",
+"p": 64.95,
+"u": "https://cardzone.es/products/etb-caja-de-entrenador-elite-caos-creciente-espanol",
+"s": false
+}
+]
+},
+{
+"n": "Caja de Entrenador Élite (ETB) Equilibrio Perfecto",
+"o": [
+{
+"t": "todohits",
+"p": 58.99,
+"u": "https://todohits.com/products/etb-equilibrio-perfecto-elite-trainer-box-pokemon-espanol",
+"s": null
+},
+{
+"t": "cardzone",
+"p": 59.95,
+"u": "https://cardzone.es/products/etb-caja-de-entrenador-elite-equilibrio-perfecto-espanol",
+"s": false
+}
+]
+},
+{
+"n": "Caja de Entrenador Élite (ETB) Celebración 30 Aniversario",
+"o": [
+{
+"t": "cardzone",
+"p": 69.95,
+"u": "https://cardzone.es/products/etb-caja-entrenador-elite-pokemon-30-aniversario-espanol",
+"s": false
+}
+]
+},
+{
+"n": "Caja de Entrenador Élite (ETB) Corona Astral",
+"o": [
+{
+"t": "graciano",
+"p": 64.9,
+"u": "https://gracianocards.com/producto/etb-stellar-crown-cartas-pokemon-2024/",
+"s": false
+}
+]
+},
+{
+"n": "Caja de 36 sobres Dominio Delta",
+"o": [
+{
+"t": "todohits",
+"p": 194.99,
+"u": "https://todohits.com/products/booster-box-dominio-delta-pokemon-espanol",
+"s": true
+}
+]
+},
+{
+"n": "Caja de 18 sobres Dominio Delta",
+"o": [
+{
+"t": "cardzone",
+"p": 89.95,
+"u": "https://cardzone.es/products/caja-de-18-sobres-de-dominio-delta-espanol",
+"s": false
+}
+]
+},
+{
+"n": "Caja de 36 sobres Oscuridad Absoluta",
+"o": [
+{
+"t": "cardzone",
+"p": 189.95,
+"u": "https://cardzone.es/products/caja-de-36-sobres-de-oscuridad-absoluta-espanol",
+"s": true
+}
+]
+},
+{
+"n": "Caja de 36 sobres Juntos de Aventuras",
+"o": [
+{
+"t": "cardzone",
+"p": 179.95,
+"u": "https://cardzone.es/products/caja-de-36-sobres-de-juntos-de-aventuras-espanol",
+"s": true
+}
+]
+},
+{
+"n": "Booster Bundle Oscuridad Absoluta",
+"o": [
+{
+"t": "cardzone",
+"p": 39.95,
+"u": "https://cardzone.es/products/booster-bundle-oscuridad-absoluta-espanol",
+"s": true
+}
+]
+},
+{
+"n": "Sobre en blíster Oscuridad Absoluta",
+"o": [
+{
+"t": "cardzone",
+"p": 5.5,
+"u": "https://cardzone.es/products/blister-oscuridad-absoluta-espanol",
+"s": true
+}
+]
+},
+{
+"n": "Sobre suelto Oscuridad Absoluta",
+"o": [
+{
+"t": "todohits",
+"p": 5.39,
+"u": "https://todohits.com/search?q=sobre+oscuridad+absoluta",
+"s": true
+}
+]
+},
+{
+"n": "Sobre suelto Dominio Delta",
+"o": [
+{
+"t": "todohits",
+"p": 5.39,
+"u": "https://todohits.com/products/sobre-dominio-delta-pokemon-espanol",
+"s": true
+}
+]
+},
+{
+"n": "Sobre suelto Equilibrio Perfecto",
+"o": [
+{
+"t": "todohits",
+"p": 4.89,
+"u": "https://todohits.com/search?q=sobre+equilibrio+perfecto",
+"s": true
+}
+]
+},
+{
+"n": "Sobre suelto Rivales Predestinados",
+"o": [
+{
+"t": "todohits",
+"p": 5.69,
+"u": "https://todohits.com/search?q=sobre+rivales+predestinados",
+"s": true
+}
+]
+},
+{
+"n": "Sobre suelto Chispas Fulgurantes",
+"o": [
+{
+"t": "todohits",
+"p": 5.49,
+"u": "https://todohits.com/search?q=sobre+chispas+fulgurantes",
+"s": true
+}
+]
+},
+{
+"n": "Sobre suelto Corona Astral",
+"o": [
+{
+"t": "todohits",
+"p": 5.89,
+"u": "https://todohits.com/search?q=sobre+corona+astral",
+"s": true
+}
+]
+},
+{
+"n": "Blíster de 3 sobres Dominio Delta",
+"o": [
+{
+"t": "todohits",
+"p": 18.99,
+"u": "https://todohits.com/products/blister-3-sobres-dominio-delta-pokemon-espanol",
+"s": true
+}
+]
+},
+{
+"n": "Blíster de 3 sobres Oscuridad Absoluta",
+"o": [
+{
+"t": "todohits",
+"p": 18.99,
+"u": "https://todohits.com/search?q=blister+3+sobres+oscuridad+absoluta",
+"s": true
+}
+]
+},
+{
+"n": "Blíster de 3 sobres Equilibrio Perfecto",
+"o": [
+{
+"t": "todohits",
+"p": 16.99,
+"u": "https://todohits.com/search?q=blister+3+sobres+equilibrio+perfecto",
+"s": true
+}
+]
+},
+{
+"n": "Blíster de 3 sobres Fuerzas Temporales",
+"o": [
+{
+"t": "cardzone",
+"p": 19.95,
+"u": "https://cardzone.es/products/blister-triple-fuerzas-temporales-espanol",
+"s": true
+}
+]
+},
+{
+"n": "Blíster de 3 sobres Mascarada Crepuscular",
+"o": [
+{
+"t": "cardzone",
+"p": 19.95,
+"u": "https://cardzone.es/products/blister-triple-mascarada-crepuscular-espanol",
+"s": true
+}
+]
+},
+{
+"n": "Blíster de 2 sobres Zarude",
+"o": [
+{
+"t": "todohits",
+"p": 14.99,
+"u": "https://todohits.com/search?q=blister+2+sobres+zarude",
+"s": true
+},
+{
+"t": "cardzone",
+"p": 14.95,
+"u": "https://cardzone.es/products/blister-doble-zarude-espanol",
+"s": true
+}
+]
+},
+{
+"n": "Mini lata 2026",
+"o": [
+{
+"t": "todohits",
+"p": 13.99,
+"u": "https://todohits.com/products/mini-tins-2026-pokemon-espanol",
+"s": null
+}
+]
+},
+{
+"n": "Mini lata Esplendor de Paldea",
+"o": [
+{
+"t": "cardzone",
+"p": 14.95,
+"u": "https://cardzone.es/products/mini-lata-esplendor-de-paldea-espanol",
+"s": true
+}
+]
+},
+{
+"n": "Lata Megaluz Lunar ex",
+"o": [
+{
+"t": "cardzone",
+"p": 27.95,
+"u": "https://cardzone.es/products/lata-megaluz-lunar-ex-espanol",
+"s": true
+}
+]
+},
+{
+"n": "Lata Megapotencia ex",
+"o": [
+{
+"t": "cardzone",
+"p": 29.95,
+"u": "https://cardzone.es/products/lata-megapotencia-ex-espanol",
+"s": true
+}
+]
+},
+{
+"n": "Caja Colección Premium Mega Zygarde ex",
+"o": [
+{
+"t": "cardzone",
+"p": 54.95,
+"u": "https://cardzone.es/products/caja-coleccion-premium-mega-zygarde-ex-espanol",
+"s": true
+}
+]
+},
+{
+"n": "Caja Primer Compañero serie 1",
+"o": [
+{
+"t": "todohits",
+"p": 34.99,
+"u": "https://todohits.com/products/reserva-first-partner-illustration-collection-series-1-pokemon-espanol",
+"s": null
+}
+]
+},
+{
+"n": "Caja Primer Compañero serie 2",
+"o": [
+{
+"t": "cardzone",
+"p": 29.95,
+"u": "https://cardzone.es/products/caja-first-partner-coleccion-ilustracion-primer-companero-serie-2-espanol",
+"s": true
+}
+]
+},
+{
+"n": "Caja Primer Compañero serie 3",
+"o": [
+{
+"t": "todohits",
+"p": 33.99,
+"u": "https://todohits.com/products/first-partner-series-3-illustration-collection-pokemon-espanol-primer-companero",
+"s": null
+}
+]
+}
+]
+}
