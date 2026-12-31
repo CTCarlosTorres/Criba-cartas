@@ -158,7 +158,7 @@ const empate=A?m.filter(x=>x.s>A.s-1.5):[],leg=r.pal.filter(w=>w.c>65&&w.t.repla
 const maxPs=380,psMal=r.psw.filter(p=>p>maxPs&&p<=999);const F=A&&ficha(A.i),rival=A&&m.find(x=>cat.cards[x.i][3][0]!==cat.cards[A.i][3][0]),fiable=!!A&&(A.n?(A.nom>0||A.ps||A.ata>0):A.nom>0&&(!rival||rival.s<A.s-1.5)&&(cat.cards[A.i][6]?A.ata>3||A.nom>7:A.nom>7||A.ata>6));
 if(psMal.length&&!r.ps.some(p=>p<=maxPs&&p%10===0&&p>=30))sen.push(`Pone ${psMal[0]} PS. Ninguna carta oficial pasa de ${maxPs}.`);
 if(/(attack|defen[cs]e|ataque|defensa)\s*[:.]?\s*\d{4,}/i.test(r.texto))sen.push('Lleva cifras de «Attack» o «Defense». Las cartas oficiales no las tienen.');
-if(r.pal.some(w=>w.c>75&&/^\d{3}K$/.test(w.t))||(r.texto.match(/\b\d{3}\s?K\b/g)||[]).length>1)sen.push('Hay daños con «K», como 500K. No existen en cartas oficiales.');
+if(r.pal.some(w=>w.c>(psMal.length?55:75)&&/^\d{3}Kk?$/.test(w.t))||(r.texto.match(/\b\d{3}\s?K\b/g)||[]).length>1)sen.push('Hay daños con «K», como 500K. No existen en cartas oficiales.');
 if(A&&A.nom>0&&!A.n&&!A.ata&&leg>=8&&!cat.cards[A.i][6])sen.push('El nombre existe, pero ni los ataques ni el número coinciden con ninguna carta oficial.');
 if(med.ancho<330)falta.push('La carta sale pequeña. Haz la foto más de cerca.');if(med.nitidez<90)falta.push('La foto está algo borrosa.');if(med.brillo>.05)falta.push('Hay reflejos. Sácala de la funda o cambia la luz.');
 const pruebas=lista(F,A,r,med,fiable);for(const p of pruebas)if(p.e==='mal'&&p.fuerte)sen.push(p.d);
