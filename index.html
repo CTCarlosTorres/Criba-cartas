@@ -287,12 +287,12 @@ try{await di('Preparando el programa');await Motor.cargar(x=>$('msg').textConten
 const nue=[],dor=[];for(let f=0;f<bases.length&&!para;f++){await di(`Buscando cartas en la foto ${f+1}`);const g=Motor.detectar(bases[f]),de=[];let ult=null,hechas=0;
 const cartas=g.filter(x=>{if(!Motor.esDorso(bases[f],x[0].q))return true;dor.push({imagen:f+1,cara:'dorso',q:x[0].q})}),cola=cartas.map((x,k)=>[x,k]);if(cartas.length)await di(cartas.length>1?`Veo ${cartas.length} cartas. Leyéndolas`:'Leyendo la carta');
 // varias a la vez: cada lector coge la siguiente
-const n=cartas.length>1?await Motor.refuerza(cartas.length):1;await Promise.all(Array.from({length:n},async()=>{let t;while(!para&&(t=cola.shift())){const z=await Motor.identificar(bases[f],t[0]);for(let e=0;e<3&&z.m[0]?.n&&!idiomaDe(z.r.texto);e++)if(!await Motor.otraZona(z))break;z.hueco=t[0][0].hueco;z.sitio=t[0].sitio;de[t[1]]=z;ult=z.r;if(cartas.length>1)$('msg').textContent=`Leídas ${++hechas} de ${cartas.length} cartas…`}}));
+const n=Math.min(cartas.length,await Motor.refuerza(4));await Promise.all(Array.from({length:n},async()=>{let t;while(!para&&(t=cola.shift())){const z=await Motor.identificar(bases[f],t[0],nom=>{if(cartas.length===1)$('msg').textContent=`Parece ${nom}. Confirmo la edición…`});for(let e=0;e<3&&z.m[0]?.n&&!idiomaDe(z.r.texto);e++)if(!await Motor.otraZona(z))break;z.hueco=t[0][0].hueco;z.sitio=t[0].sitio;de[t[1]]=z;ult=z.r;if(cartas.length>1)$('msg').textContent=`Leídas ${++hechas} de ${cartas.length} cartas…`}}));
 for(let k=de.length;k--;)if(!de[k])de.splice(k,1);
 const lee=z=>Motor.decidir(bases[f],z),txt=z=>z.r.pal.filter(w=>w.c>65&&w.t.length>2).length;
 // restos sin texto (un dedo, una sombra) no son cartas
 let ok=de.map(z=>[z,lee(z)]);ok=ok.filter(([z,r])=>ok.length<2||r.ficha||txt(z)>(z.hueco?6:3));
-if(ok.length<2&&!(ok[0]&&ok[0][1].ficha&&ok[0][1].color==='verde')&&!(ok[0]&&ok[0][1].color==='rojo')&&!dor.some(d=>d.imagen===f+1)&&!para){await di('Leyendo a través de la funda');const z=await Motor.sinBordes(bases[f],ult);if(z){if(!z.q&&ok[0]){z.q=ok[0][0].q;z.cv=ok[0][0].cv}ok=[[z,lee(z)]]}}
+if(ok.length<2&&!(ok[0]&&ok[0][1].ficha&&(ok[0][1].color==='verde'||ok[0][0].m[0]?.n))&&!(ok[0]&&ok[0][1].color==='rojo')&&!dor.some(d=>d.imagen===f+1)&&!para){await di(ok[0]?.[1].ficha?`Parece ${ok[0][1].ficha.nombre}. Confirmo la edición`:'Leyendo a través de la funda');const z=await Motor.sinBordes(bases[f],ult);if(z){if(!z.q&&ok[0]){z.q=ok[0][0].q;z.cv=ok[0][0].cv}ok=[[z,lee(z)]]}}
 for(const [z,r] of ok)nue.push({...ficha1(r,ok.length===1),posicion:z.sitio||'',z,caras:z.q?[{imagen:f+1,cara:'frente',q:z.q}]:[],foto:f+1})}
 if(nue.length===1){nue[0].ask=num($('precio').value);if(dor[0]){nue[0].caras.push(dor[0]);const p=nue[0].pruebas.find(p=>p.n==='Dorso');if(p){p.e='nose';p.d='Lo tengo, pero comparar el azul y las letras es cosa tuya.';nue[0].dorso=true}}}
 else for(const d of dor)nue.push({motor:true,ayuda:true,tipo:'carta',nombre:'',color:'amarillo',motivo:'Es un dorso. Sube también el frente.',caras:[d],gir:true,pruebas:[],ask:null,precio:null});
@@ -368,6 +368,8 @@ const start=s=>{if(!s?.v)return;for(const i of FIELDS)$(i).value=s.v[i]??'';item
 c?.hot?.snapshot(()=>({items:items.map(({ret,z,...t})=>t),resumen,v:Object.fromEntries(FIELDS.map(i=>[i,$(i).value]))}));
 if(c?.hot?.ready)c.hot.ready(start);
 c?.use?.('sample').then(s=>sample=s).catch(()=>{});
+// el programa se prepara al abrir la página, para que la foto no tenga que esperar
+if(!navigator.connection?.saveData)setTimeout(()=>Motor.cargar().then(()=>Motor.refuerza(4)).catch(()=>{}),400);
 Album.datos().then(()=>{if(items.length)pintaAl()}).catch(()=>{});
 if(!c?.use)Album.conecta(null);
 c?.use?.('db').then(d=>{db=d;Album.conecta(d);d?.collection('pruebas').onSnapshot(s=>{pruebas=s.docs.map(x=>x.data());marcador()},()=>{})}).catch(()=>Album.conecta(null));

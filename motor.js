@@ -63,8 +63,8 @@ function trozo(cn,x,y,w,h,k){k*=756/cn.width;const o=document.createElement('can
 function realce(cn,inv){const s=cv.imread(cn),g=new cv.Mat(),cl=new cv.CLAHE(2.5,new cv.Size(4,4)),o=document.createElement('canvas');cv.cvtColor(s,g,cv.COLOR_RGBA2GRAY);cl.apply(g,g);if(inv)cv.bitwise_not(g,g);cv.imshow(o,g);s.delete();g.delete();cl.delete();return o}
 // Varios lectores a la vez cuando hay muchas cartas
 let libres=[],espera=[],lectores=1;const toma=()=>libres.length?Promise.resolve(libres.pop()):new Promise(r=>espera.push(r)),suelta=w=>{const e=espera.shift();e?e(w):libres.push(w)};
-async function refuerza(n){const q=Math.min(n,4,Math.max(1,(navigator.hardwareConcurrency||2)-1),(navigator.deviceMemory||4)>=4?4:2);while(lectores<q){lectores++;try{suelta(await crear())}catch{lectores--;break}}return lectores}
-async function lee(cn,psm,wl=''){const w=await toma();let r;try{await w.setParameters({tessedit_pageseg_mode:String(psm),tessedit_char_whitelist:wl});r=await w.recognize(cn,{},{text:true,blocks:true})}finally{suelta(w)}const ws=[];for(const b of r.data.blocks||[])for(const p of b.paragraphs)for(const l of p.lines)for(const w of l.words)ws.push({t:w.text,c:w.confidence,b:w.bbox});return{t:r.data.text,ws}}
+async function refuerza(n){const nu=navigator.hardwareConcurrency||2,q=Math.min(n,nu>7?4:nu>3?3:1,(navigator.deviceMemory||4)>=4?4:2);while(lectores<q){lectores++;try{suelta(await crear())}catch{lectores--;break}}return lectores}
+async function lee(cn,psm,wl=''){const w=await toma();const T0=performance.now();let r;try{await w.setParameters({tessedit_pageseg_mode:String(psm),tessedit_char_whitelist:wl,tessedit_do_invert:'0'});r=await w.recognize(cn,{},{text:true,blocks:true})}finally{window.__T?.push([cn.width+'x'+cn.height,psm,Math.round(performance.now()-T0)]);suelta(w)}const ws=[];for(const b of r.data.blocks||[])for(const p of b.paragraphs)for(const l of p.lines)for(const w of l.words)ws.push({t:w.text,c:w.confidence,b:w.bbox});return{t:r.data.text,ws}}
 const NUM=/([A-Z]{0,4}\d{1,3})\s*[\/|]\s*([A-Z]{0,4}\d{2,3})/g;
 const saca=(r,t)=>{for(const m of t.replace(/[Oo]/g,'0').replace(/[lI]/g,'1').matchAll(NUM))r.num.push([m[1],m[2]])};
 const CODS=()=>cat.sets.filter(S=>+S[4]>=2023&&/^[A-Z0-9]{3}$/.test(S[5]));
@@ -78,18 +78,21 @@ async(cn,r)=>{const z=await lee(realce(trozo(cn,.52,.905,.46,.065,3.2)),6);saca(
 async(cn,r)=>{const b=await lee(trozo(cn,.04,.48,.92,.36,1.8),6);r.pal.push(...b.ws);r.texto+=' '+b.t;saca(r,b.t)},
 async(cn,r)=>{for(const inv of [0,1]){const z=await lee(realce(trozo(cn,.03,.915,.34,.045,5),inv),6);saca(r,z.t);r.esq+=' '+z.t}
 for(const [x,w,f] of [[.03,.45,z=>z],[.03,.45,realce],[.52,.46,z=>z]]){const z=await lee(f(trozo(cn,x,.905,w,.065,3.2)),6);saca(r,z.t);r.pie+=' '+z.t}},
-async(cn,r)=>{const f=await lee(trozo(cn,0,0,1,1,1.6),11);r.pal.push(...f.ws);r.texto+=' '+f.t;saca(r,f.t)},
+async(cn,r)=>{const f=await lee(trozo(cn,0,0,1,1,1.2),11);r.pal.push(...f.ws);r.texto+=' '+f.t;saca(r,f.t)},
 async(cn,r)=>{const h=await lee(trozo(cn,.55,.02,.4,.085,2.4),6);r.psTxt+=' '+h.t;for(const m of h.t.matchAll(/\d{2,3}/g))r.ps.push(+m[0]);r.psw.push(...h.ws.filter(w=>w.c>72&&/^\d{3}$/.test(w.t)).map(w=>+w.t))}];
 const vacia=()=>({num:[],ps:[],pal:[],texto:'',pie:'',esq:'',psTxt:'',psw:[],z:0});
 // está claro cuando número y nombre (o ataques, o PS) apuntan a la misma carta y ninguna otra se acerca
 const claro=m=>{const A=m[0],B=m[1];return!!A&&A.n&&(A.nom>0||A.ata>(A.firme?1.5:4)||A.ps&&A.cod)&&(!B||B.s<A.s-4)};
-async function leer(cn,foto){const r=vacia(),todo=false;r.foto=foto;let m=[];while(r.z<ZONAS.length){await ZONAS[r.z++](cn,r);codigos(r);if(!todo&&r.z>1){m=cotejar(r);if(claro(m))break}}return{r,m:m.length&&!todo?m:cotejar(r)}}
+// Con varios lectores se leen a la vez las zonas de cada tanda; con uno, de una en una para poder parar antes
+const TANDAS=()=>lectores>1?[[0,1,2],[3,4],[5,6]]:[[0],[1],[2],[3],[4],[5],[6]];
+async function tanda(cn,r,zs){await Promise.all(zs.map(z=>ZONAS[z](cn,r)));codigos(r)}
+async function hasta(cn,r,fin){let m=[];for(const t of TANDAS()){if(t[0]<r.z)continue;if(t[0]>=fin)break;await tanda(cn,r,t);r.z=t[t.length-1]+1;if(r.z>1){m=cotejar(r);if(claro(m))return m}}return m.length?m:cotejar(r)}
 
 // Sin bordes (funda rígida, brillos, fondo revuelto): lee la foto entera, sin necesitar el recorte
 async function leerFoto(cn,r0){const r=vacia(),W=cn.width,H=cn.height,k=1600/Math.max(W,H);if(r0){r.num.push(...r0.num);r.ps.push(...r0.ps);r.psw.push(...r0.psw);r.psTxt=r0.psTxt;r.pal.push(...r0.pal.map(w=>({t:w.t,c:w.c})));r.texto=r0.texto;r.esq=r0.esq;r.pie=r0.pie}const pon=(z,x,y,e)=>{for(const w of z.ws)r.pal.push({...w,b:{x0:w.b.x0/e+x,y0:w.b.y0/e+y,x1:w.b.x1/e+x,y1:w.b.y1/e+y}});r.texto+=' '+z.t;saca(r,z.t);r.pie+=' '+z.t};
 const parte=(x,y,w,h,e)=>{const o=document.createElement('canvas');o.width=Math.round(w*e);o.height=Math.round(h*e);const c=o.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(cn,x,y,w,h,0,0,o.width,o.height);return o};
 pon(await lee(parte(0,0,W,H,k),11),0,0,k);codigos(r);let m=cotejar(r);if(claro(m))return{r,m};
-const e=Math.min(3,2600/W);for(const y of [.62,.05,.4,.75]){const h=H*.3,z=parte(0,H*y>H-h?H-h:H*y,W,h,e);for(const f of [z=>z,realce]){pon(await lee(f(z),11),0,H*y>H-h?H-h:H*y,e);codigos(r);m=cotejar(r);if(claro(m))return{r,m}}}return{r,m}}
+const e=Math.min(3,2600/W),T=[];for(const y of [.62,.05,.4,.75])for(const f of [z=>z,realce])T.push([y,f]);if(lectores>1)T.sort((a,b)=>(a[1]===realce)-(b[1]===realce));for(let k=0,n=lectores>1?4:1;k<T.length;k+=n){await Promise.all(T.slice(k,k+n).map(async([y,f])=>{const h=H*.3,y0=H*y>H-h?H-h:H*y;pon(await lee(f(parte(0,y0,W,h,e)),11),0,y0,e)}));codigos(r);m=cotejar(r);if(claro(m))return{r,m}}return{r,m}}
 // coloca la carta a partir de dónde están el nombre y el número
 function situar(cn,r,i){const c=cat.cards[i],S=cat.sets[c[0]],nom=new Set(c[3].flatMap(n=>norm(n).split(' ')).filter(w=>w.length>2)),a=r.pal.filter(w=>w.b&&nom.has(norm(w.t))).sort((p,q)=>q.b.y1-q.b.y0-(p.b.y1-p.b.y0))[0],z=x=>x.replace(/^0+/,''),b=r.pal.find(w=>w.b&&new RegExp('^\\D*0*'+z(c[1])+'\\s?/').test(w.t));if(!a||!b||+S[4]<2023)return null;
 const A=[a.b.x0,(a.b.y0+a.b.y1)/2],B=[(b.b.x0+b.b.x1)/2,(b.b.y0+b.b.y1)/2],u=c[6]?[.075,.105]:[.23,.055],v=[.2,.945],R=88/63,d=[v[0]-u[0],(v[1]-u[1])*R],D=[B[0]-A[0],B[1]-A[1]],n=d[0]*d[0]+d[1]*d[1],p=(D[0]*d[0]+D[1]*d[1])/n,q=(D[1]*d[0]-D[0]*d[1])/n,f=(x,y)=>{const X=x-u[0],Y=(y-u[1])*R;return[(A[0]+p*X-q*Y)/cn.width,(A[1]+q*X+p*Y)/cn.height]};return[f(0,0),f(1,0),f(1,1),f(0,1)].map(o=>o.map(t=>Math.min(1,Math.max(0,t))))}
@@ -133,9 +136,17 @@ add('Puntos de impresión','foto','Foto muy de cerca, mejor con lupa: los colore
 
 // ---- Decidir ----
 // Primera pasada: decir qué carta es cuanto antes
-async function identificar(cn,grupo){let mejor=null;for(const o of (grupo||[]).slice(0,2)){let q=o.q,c=enderezar(cn,q),{r,m}=await leer(c,{cn,q});if((!m[0]||m[0].s<9)&&r.pal.filter(w=>w.c>70&&w.t.length>3).length<7){const q2=[q[2],q[3],q[0],q[1]],c2=enderezar(cn,q2),x=await leer(c2,{cn,q:q2});if((x.m[0]?.s||0)>(m[0]?.s||0)+3){r=x.r;m=x.m;q=q2;c=c2}}
-const pt=(m[0]?.s||0)*.7+o.s*8+(claro(m)?20:0);if(!mejor||pt>mejor.pt)mejor={pt,s:o.s,q,cv:c,r,m};if(claro(m)||m[0]?.n&&m[0].nom)break}
-return mejor}
+const suma=(a,b)=>{const r=vacia();for(const k of ['num','ps','pal','psw'])r[k]=[...a[k],...b[k]];for(const k of ['texto','pie','esq','psTxt'])r[k]=a[k]+' '+b[k];r.z=a.z;r.foto=a.foto;return codigos(r)};
+async function identificar(cn,grupo,av=()=>{}){const G=(grupo||[]).slice(0,2);if(!G[0])return null;let o=G[0],q=o.q,c=enderezar(cn,q),r=vacia();r.foto={cn,q};
+const pal=x=>x.pal.filter(w=>w.c>70&&w.t.length>3&&idx.pal.has(norm(w.t))).length,dice=m=>{const A=m[0],F=A&&ficha(A.i),B=A&&m.find(x=>ficha(x.i).nombre!==F.nombre);if(A?.nom>7&&(!B||B.s<A.s-2))av(F.nombre)};
+let m=await hasta(c,r,3);dice(m);
+// casi sin texto: puede estar del revés
+if(!claro(m)&&!m[0]?.n&&pal(r)<4){const q2=[q[2],q[3],q[0],q[1]],c2=enderezar(cn,q2),r2=vacia();r2.foto={cn,q:q2};const m2=await hasta(c2,r2,3);if((m2[0]?.s||0)>(m[0]?.s||0)+3&&(m2[0].nom||m2[0].n)||pal(r2)>pal(r)+2){r=r2;m=m2;q=q2;c=c2;dice(m)}}
+if(!claro(m))m=await hasta(c,r,7);dice(m);
+// el otro recorte es la misma carta: se lee aparte y, si por sí solo no basta, se suman las pistas de los dos
+if(!claro(m)&&G[1]&&!(m[0]?.n&&m[0].nom)){const giro=q!==o.q,p=G[1].q,q2=giro?[p[2],p[3],p[0],p[1]]:p,c2=enderezar(cn,q2),r2=vacia();r2.foto={cn,q:q2};const m2=await hasta(c2,r2,5);
+if(claro(m2)){r=r2;m=m2;q=q2;c=c2;o=G[1]}else{const ju=suma(r,r2),mj=cotejar(ju),mejor2=(m2[0]?.s||0)>(m[0]?.s||0)+1&&(m2[0].nom>0||!m[0]?.nom);if(claro(mj)){r=ju;m=mj}if(mejor2){if(r!==ju){r=r2;m=m2}q=q2;c=c2;o=G[1];r.foto=r2.foto}dice(m)}}
+return{pt:(m[0]?.s||0)*.7+o.s*8+(claro(m)?20:0),s:o.s,q,cv:c,r,m}}
 async function sinBordes(cn,r0){const{r,m}=await leerFoto(cn,r0);if(!m[0])return null;const ok=claro(m)||m[0].n&&m[0].nom||m[0].nom>7&&m[0].ata>3;if(!ok)return null;const q=situar(cn,r,m[0].i);return{pt:0,s:1,q,cv:q?enderezar(cn,q):null,r,m,entera:true}}
 // Lee una zona más, por si falta texto para saber el idioma
 async function otraZona(z){if(!z.cv||z.r.z===undefined||z.r.z>=ZONAS.length)return false;await ZONAS[z.r.z++](z.cv,z.r);return true}
