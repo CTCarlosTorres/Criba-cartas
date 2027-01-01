@@ -1,4 +1,4 @@
-# Criba de cartas
+# Holoteca
 
 Web de aficionado para reconocer cartas de Pokémon por foto, llevar un álbum por idiomas y una lista de deseos.
 Las fotos se analizan en el propio móvil y no se envían a ningún sitio. El álbum se guarda en el navegador.
