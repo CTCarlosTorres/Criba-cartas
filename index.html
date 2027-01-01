@@ -118,7 +118,7 @@ textarea{min-height:76px;resize:vertical}
 .bol.si{border:3px solid var(--t);padding:7.5px;background:color-mix(in oklab,var(--t) 24%,var(--bg));font-weight:600}.bol.si small{color:var(--ink)}
 .bol img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.bol:has(img){aspect-ratio:63/88}.bol:not(.si) img{opacity:.82}.bol:has(img){justify-content:flex-end}.bol img~b{font-size:14px;padding:2px 5px}.bol img~small{display:none}.bol img~span{display:none!important}.bol img~b,.bol img~span,.bol img~small{position:relative;background:var(--bg);padding:2px 5px;border-radius:4px}
 .bol i{position:absolute;font-style:normal;font-size:13px;font-weight:700;background:var(--ink);color:var(--bg);padding:1px 6px;border-radius:5px}.bol .x{right:6px;top:6px}.bol .q{left:0;right:0;top:36px;border-radius:0;background:var(--act);color:var(--onact);text-align:center}
-.bc{display:grid;gap:4px;align-content:start;min-width:0}.pr{font-size:14px;line-height:1.25;color:var(--soft);overflow-wrap:anywhere}.pr b{color:var(--ink);font-weight:700}.bc .pr{min-height:18px}.paso .pr{display:block}.paso .pr b{font-weight:400;color:var(--soft)}#fi .mia{max-height:36vh;width:auto;max-width:100%;justify-self:center}.mo{display:grid;gap:5px;font-weight:600;max-width:340px}
+#coV h4{font-size:20px;margin:10px 0 0;scroll-margin-top:12px;outline:none}#nv{position:fixed;left:12px;right:12px;bottom:12px;z-index:9;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:12px;background:var(--ink);color:var(--bg)}#nv button{background:var(--bg);color:var(--ink);flex:none}.bc{display:grid;gap:4px;align-content:start;min-width:0}.pr{font-size:14px;line-height:1.25;color:var(--soft);overflow-wrap:anywhere}.pr b{color:var(--ink);font-weight:700}.bc .pr{min-height:18px}.paso .pr{display:block}.paso .pr b{font-weight:400;color:var(--soft)}#fi .mia{max-height:36vh;width:auto;max-width:100%;justify-self:center}.mo{display:grid;gap:5px;font-weight:600;max-width:340px}
 .des{border-left:0;box-shadow:inset 0 5px var(--t)}.fin{align-items:end}.fin .ask{flex:1 1 150px}
 #fi{border:0;border-radius:14px;padding:18px;width:min(460px,94vw);max-height:92vh;overflow:auto;background:var(--bg);color:var(--ink)}#fi[open]{display:grid;gap:14px}#fi::backdrop{background:#000a}
 .fcab,.paso{display:flex;justify-content:space-between;align-items:center;gap:12px}.fcab{align-items:start}.fcab button{flex:none}.paso{border-top:1px solid var(--line);padding-top:14px}.paso output{min-width:32px;text-align:center;font-weight:700;font-size:20px;align-self:center}
@@ -147,8 +147,8 @@ textarea{min-height:76px;resize:vertical}
 </div></section>
 <section class="w" id="sE"><p class="meta">Una foto no puede garantizar que algo sea auténtico. Página de aficionado, sin relación con The Pokémon Company, Nintendo ni las tiendas enlazadas. Datos e imágenes de cartas: TCGdex.</p></section>
 
-<script src="motor.js?v=441b6487"></script>
-<script src="album.js?v=a7657a3b"></script>
+<script src="motor.js?v=eafa51ec"></script>
+<script src="album.js?v=71ed2c77"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -388,5 +388,7 @@ if(!c?.use)Album.conecta(null);
 c?.use?.('db').then(d=>{db=d;Album.conecta(d);d?.collection('pruebas').onSnapshot(s=>{pruebas=s.docs.map(x=>x.data());marcador()},()=>{})}).catch(()=>Album.conecta(null));
 }
 </script>
-</body>
+
 </html>
+
+<script>{const V='1d06426a',mira=async()=>{try{const n=(await(await fetch('version.json',{cache:'no-store'})).json()).v;if(n===V||document.getElementById('nv'))return;const ir=()=>location.replace(location.pathname+'?v='+n);let ya='';try{ya=sessionStorage.criba_v;sessionStorage.criba_v=n}catch{}const libre=document.getElementById('out').hidden&&!document.querySelector('dialog[open]')&&!document.getElementById('go').disabled&&Date.now()-T0<8000;if(libre&&ya!==n)return ir();const d=document.createElement('div');d.id='nv';d.setAttribute('role','status');d.innerHTML='<span>Hay una versión nueva.</span><button>Actualizar</button>';d.querySelector('button').onclick=ir;document.body.append(d)}catch{}},T0=Date.now();mira();document.addEventListener('visibilitychange',()=>{if(!document.hidden)mira()})}</script>
