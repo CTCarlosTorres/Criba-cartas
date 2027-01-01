@@ -147,8 +147,8 @@ textarea{min-height:76px;resize:vertical}
 </div></section>
 <section class="w" id="sE"><p class="meta">Una foto no puede garantizar que algo sea auténtico. Página de aficionado, sin relación con The Pokémon Company, Nintendo ni las tiendas enlazadas. Datos e imágenes de cartas: TCGdex.</p></section>
 
-<script src="motor.js"></script>
-<script src="album.js"></script>
+<script src="motor.js?v=9e1fa9ca"></script>
+<script src="album.js?v=ad123ee3"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -334,7 +334,7 @@ const TIEN=[['El Corte Inglés','elcorteingles.es'],['Fnac','fnac.es'],['GAME','
 let PR=null;const nrm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const VACIAS=new Set('quiero busco comprar para un una unos unas el la los las de del mi en con pokemon espanol carta cartas regalo hijo hija nino nina anos euros'.split(' '));
 const SIN={etb:'entrenador elite',elite:'entrenador',box:'caja',display:'caja 36 sobres',booster:'sobres',tin:'lata',latas:'lata',blister:'blister',sobre:'sobre',sobres:'sobre'};
-$('fc').onsubmit=async e=>{e.preventDefault();const q=$('quiero').value.trim();if(!q){$('mc').textContent='Escribe primero qué buscas.';return}$('mc').textContent='Mirando precios…';let c=[];try{PR=PR||await(await fetch('datos/precios.json')).json()}catch{}try{await Motor.catalogo();c=Motor.buscar(q)}catch{}$('mc').textContent='';
+$('fc').onsubmit=async e=>{e.preventDefault();const q=$('quiero').value.trim();if(!q){$('mc').textContent='Escribe primero qué buscas.';return}$('mc').textContent='Mirando precios…';let c=[];try{PR=PR||await(await fetch('datos/precios.json?v=8be7f63f')).json()}catch{}try{await Motor.catalogo();c=Motor.buscar(q)}catch{}$('mc').textContent='';
 const w=nrm(q).split(' ').flatMap(x=>SIN[x]?SIN[x].split(' '):[x]).filter(x=>x.length>1&&!VACIAS.has(x)&&x!=='ex'),max=num((q.match(/(\d+)\s*(€|euros?)/i)||[])[1]);if(max)w.splice(0,w.length,...w.filter(x=>x!==String(max)));
 let L=(PR?.productos||[]).map(p=>{const t=nrm(p.n).split(' ');return{p,k:w.filter(x=>t.some(y=>y===x||x.length>3&&y.startsWith(x))).length}});const top=Math.max(0,...L.map(x=>x.k));
 if(top&&!(c.length&&top<w.length))L=L.filter(x=>x.k===top);else if(max)L=L.filter(x=>x.p.o.some(o=>o.s!==false&&o.p<=max&&o.p>=max*.45));else L=c.length?[]:L.slice(0,4);

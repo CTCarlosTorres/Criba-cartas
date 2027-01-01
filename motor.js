@@ -10,9 +10,9 @@ const COMUN=new Set('energia energias energie energy energiak debilidad debolezz
 function indexar(){idx={pal:new Map(),lon:[],ef:[],n:cat.cards.length};const df=new Map();cat.cards.forEach((c,i)=>{const w=new Map();for(const n of c[3])for(const p of norm(n).split(' '))if(p.length>2&&!COMUN.has(p))w.set(p,2);for(const a of c[4])for(const n of a[0])for(const p of norm(n).split(' '))if(p.length>2&&!COMUN.has(p)&&!w.has(p))w.set(p,1);for(const t of c[9]||[]){const e=new Set(norm(t).split(' ').filter(p=>p.length>3&&!COMUN.has(p)));idx.ef.push([i,e])}
 for(const [p,k] of w){let l=idx.pal.get(p);if(!l)idx.pal.set(p,l=[]);l.push(i,k)}});
 for(const p of idx.pal.keys())(idx.lon[p.length]=idx.lon[p.length]||[]).push(p)}
-async function cargar(aviso=()=>{}){return cargando=cargando||(async()=>{aviso('Cargando el catálogo de cartas');if(!cat){cat=await(await fetch(RUTA+'datos/cartas.json')).json();indexar()}
+async function cargar(aviso=()=>{}){return cargando=cargando||(async()=>{aviso('Cargando el catálogo de cartas');if(!cat){cat=await(await fetch(RUTA+'datos/cartas.json?v=95f102ec')).json();indexar()}
 aviso('Cargando el detector');await script(RUTA+'v/opencv.js');cv=window.cv;if(cv instanceof Promise)cv=await cv;else if(!cv.Mat)await new Promise(r=>cv.onRuntimeInitialized=r);
-aviso('Cargando el lector de texto');await script(RUTA+'v/tesseract.min.js');const {gz}=await(await fetch(RUTA+'datos/letras.json')).json();const data=Uint8Array.from(atob(gz),c=>c.charCodeAt(0));
+aviso('Cargando el lector de texto');await script(RUTA+'v/tesseract.min.js');const {gz}=await(await fetch(RUTA+'datos/letras.json?v=d81432a7')).json();const data=Uint8Array.from(atob(gz),c=>c.charCodeAt(0));
 crear=()=>Tesseract.createWorker([{code:'spa',data:data.slice()}],1,{workerPath:RUTA+'v/worker.min.js',corePath:RUTA+'v/tesseract-core-simd-lstm.wasm.js',cacheMethod:'none'});ocr=await crear();libres.push(ocr)})().catch(e=>{cargando=null;throw e})}
 
 // ---- Encontrar cartas ----
@@ -67,7 +67,7 @@ let libres=[],espera=[],lectores=1;const toma=()=>libres.length?Promise.resolve(
 async function refuerza(n){const nu=navigator.hardwareConcurrency||2,q=Math.min(n,nu>7?4:nu>3?3:1,(navigator.deviceMemory||4)>=4?4:2);while(lectores<q){lectores++;try{suelta(await crear())}catch{lectores--;break}}return lectores}
 let ja=null,jaListo=null,asia=null;
 // japonés: lector y catálogo asiático, solo cuando hacen falta
-const cargaJa=()=>jaListo=jaListo||(async()=>{const[l,a]=await Promise.all(['datos/letras_ja.json','datos/asia_motor.json'].map(u=>fetch(RUTA+u).then(r=>r.json())));const data=Uint8Array.from(atob(l.gz),c=>c.charCodeAt(0));ja=await Tesseract.createWorker([{code:'jpn',data}],1,{workerPath:RUTA+'v/worker.min.js',corePath:RUTA+'v/tesseract-core-simd-lstm.wasm.js',cacheMethod:'none'});
+const cargaJa=()=>jaListo=jaListo||(async()=>{const[l,a]=await Promise.all(['datos/letras_ja.json?v=e09815b5','datos/asia_motor.json?v=20df7b15'].map(u=>fetch(RUTA+u).then(r=>r.json())));const data=Uint8Array.from(atob(l.gz),c=>c.charCodeAt(0));ja=await Tesseract.createWorker([{code:'jpn',data}],1,{workerPath:RUTA+'v/worker.min.js',corePath:RUTA+'v/tesseract-core-simd-lstm.wasm.js',cacheMethod:'none'});
 const d=cat.sets.length;asia={n:cat.cards.length,nom:new Map()};cat.sets.push(...a.sets);for(const c of a.cards){c[0]+=d;const i=cat.cards.push(c)-1,k=kana(c[3][1]||c[3][0]);if(k.length>1){if(!asia.nom.has(k))asia.nom.set(k,[]);asia.nom.get(k).push(i)}}})().catch(e=>{jaListo=null;throw e});
 // iguala lo que el lector confunde: ガ=カ, ャ=ヤ, ー y signos fuera
 const kana=t=>String(t).normalize('NFD').replace(/[\u3099\u309a]/g,'').replace(/[ァィゥェォッャュョヮ]/g,c=>({ァ:'ア',ィ:'イ',ゥ:'ウ',ェ:'エ',ォ:'オ',ッ:'ツ',ャ:'ヤ',ュ:'ユ',ョ:'ヨ',ヮ:'ワ'}[c])).replace(/[へ]/g,'ヘ').replace(/[^\u3041-\u3096\u30a1-\u30fa\u4e00-\u9fff]/g,'');
@@ -197,5 +197,5 @@ return{q,color,motivo,fiable,ficha:fiable?F:null,opciones:(empate.length>1?empat
 // el dorso oficial es casi todo azul
 function esDorso(cn,q){const c=enderezar(cn,q),w=c.width,h=c.height,D=c.getContext('2d').getImageData(0,0,w,h).data;let a=0,n=0,ro=0;for(let y=Math.round(h*.06);y<h*.94;y+=6)for(let x=Math.round(w*.06);x<w*.94;x+=6){const i=(y*w+x)*4;n++;if(D[i+2]>D[i]+25&&D[i+2]>D[i+1]+5)a++;if(y>h*.36&&y<h*.52&&x>w*.3&&x<w*.7&&D[i]>D[i+2]+50&&D[i]>D[i+1]+50)ro++}return a/n>.5&&ro/n>.01}
 function buscar(txt){const q=norm(txt).split(' ').filter(p=>p.length>1);if(!cat||!q.length)return[];const o=[];cat.cards.slice(0,idx.n).forEach((c,i)=>{const n=c[3].map(norm),S=cat.sets[c[0]],nw=n.find(x=>x&&x.split(' ').every(w=>q.includes(w)));if(!nw)return;o.push([nw.length+(q.includes(norm(c[1]))||q.includes(c[1].replace(/^0+/,''))?6:0)+(norm(S[1]).split(' ').filter(w=>w.length>3&&q.includes(w)).length*3),i])});return o.sort((a,b)=>b[0]-a[0]).slice(0,5).map(x=>ficha(x[1]))}
-return{_foto:leerFoto,esDorso,buscar,catalogo:async()=>{if(!cat){cat=await(await fetch(RUTA+'datos/cartas.json')).json();indexar()}},cargar,cargaJa,refuerza,otraZona,detectar,enderezar,identificar,sinBordes,decidir,analizar,ficha,listo:()=>!!ocr}
+return{_foto:leerFoto,esDorso,buscar,catalogo:async()=>{if(!cat){cat=await(await fetch(RUTA+'datos/cartas.json?v=95f102ec')).json();indexar()}},cargar,cargaJa,refuerza,otraZona,detectar,enderezar,identificar,sinBordes,decidir,analizar,ficha,listo:()=>!!ocr}
 })();
