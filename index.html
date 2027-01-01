@@ -73,7 +73,7 @@ textarea{min-height:76px;resize:vertical}
 <label style="order:3">Pago protegido<select id="prot"><option value="">No lo sé</option><option value="si">Sí</option><option value="no">No</option></select></label>
 <label class="full" style="order:3">Título o descripción<textarea id="desc" placeholder="Pega aquí el texto del anuncio"></textarea></label>
 <div class="row full" style="order:0"><button class="go" id="go">Buscar otra vez</button><button type="button" id="stop" hidden>Parar</button></div>
-<p id="msg" class="full" role="status" style="order:1">Elige la foto y te digo qué carta es, con funda o sin ella. La primera vez descarga unos 20 MB.</p>
+<p id="msg" class="full" role="status" style="order:1">Elige la foto y te digo qué carta es, con funda o sin ella. La primera vez descarga unos 65 MB, mejor con wifi.</p>
 </form>
 </section>
 
@@ -147,7 +147,7 @@ textarea{min-height:76px;resize:vertical}
 </div></section>
 <section class="w" id="sE"><p class="meta">Una foto no puede garantizar que algo sea auténtico. Página de aficionado, sin relación con The Pokémon Company, Nintendo ni las tiendas enlazadas. Datos e imágenes de cartas: TCGdex.</p></section>
 
-<script src="motor.js?v=faace934"></script>
+<script src="motor.js?v=1a2b349c"></script>
 <script src="album.js?v=b9bb4de3"></script>
 <script>
 {
@@ -284,7 +284,7 @@ return{motor:true,tipo:'carta',idc,cid:F?.id||'',nombre:F?.nombre||'',coleccion:
 const pinta=()=>new Promise(r=>setTimeout(r,30));let para=false;
 $('f').onsubmit=async e=>{e.preventDefault();if(ctl)return;if(!files.length){$('msg').textContent='Primero elige al menos una foto.';return}
 ctl={abort(){para=true}};para=false;$('go').disabled=true;$('stop').hidden=false;const di=async x=>{$('msg').textContent=x+'…';await pinta()};
-try{await di('Preparando el programa');await Motor.cargar(x=>$('msg').textContent=x+'…');try{bases=await Promise.all(files.map(x=>base(x.f)))}catch{throw{code:'image_rejected'}}
+try{await di('Preparando el programa');await Motor.cargar(x=>$('msg').textContent=x+'…');await di('Cargando los dibujos de las cartas');await Motor.masObreros(2);try{bases=await Promise.all(files.map(x=>base(x.f)))}catch{throw{code:'image_rejected'}}
 const nue=[],dor=[];for(let f=0;f<bases.length&&!para;f++){await di(`Buscando cartas en la foto ${f+1}`);const g=Motor.detectar(bases[f]),de=[];let ult=null,hechas=0;const vistas=[];
 const cartas=g.filter(x=>{if(!Motor.esDorso(bases[f],x[0].q))return true;dor.push({imagen:f+1,cara:'dorso',q:x[0].q})}),cola=cartas.map((x,k)=>[x,k]);if(cartas.length)await di(cartas.length>1?`Veo ${cartas.length} cartas. Leyéndolas`:'Leyendo la carta');
 // varias a la vez: cada lector coge la siguiente
@@ -294,7 +294,7 @@ const lee=z=>Motor.decidir(bases[f],z),txt=z=>z.r.pal.filter(w=>w.c>65&&w.t.leng
 // restos sin texto (un dedo, una sombra) no son cartas
 let ok=de.map(z=>[z,lee(z)]);// en una página de álbum se conserva todo bolsillo con algo dentro, aunque no se haya podido leer
 const lleno=z=>{const o=document.createElement('canvas');o.width=40;o.height=56;const x=o.getContext('2d');x.drawImage(z.cv,0,0,40,56);const D=x.getImageData(6,8,28,40).data;let a=0,b=0,n=0;for(let i=0;i<D.length;i+=4){const l=(D[i]+D[i+1]+D[i+2])/3;a+=l;b+=l*l;n++}return Math.sqrt(b/n-(a/n)**2)>13};
-ok=ok.filter(([z,r])=>ok.length<2||r.ficha||(z.sitio?!z.hueco||lleno(z):txt(z)>3));
+ok=ok.filter(([z,r])=>!z.nada).filter(([z,r])=>ok.length<2||r.ficha||(z.sitio?!z.hueco||lleno(z):txt(z)>3));
 if(ok.length<2&&!(ok[0]&&ok[0][1].ficha&&(ok[0][1].color==='verde'||ok[0][0].m[0]?.n))&&!(ok[0]&&ok[0][1].color==='rojo')&&!dor.some(d=>d.imagen===f+1)&&!para){await di(ok[0]?.[1].ficha?`Parece ${ok[0][1].ficha.nombre}. Confirmo la edición`:'Leyendo a través de la funda');const z=await Motor.sinBordes(bases[f],ult);if(z){if(!z.q&&ok[0]){z.q=ok[0][0].q;z.cv=ok[0][0].cv}ok=[[z,lee(z)]]}}
 for(const [z,r] of ok)nue.push({...ficha1(r,ok.length===1),posicion:z.sitio||'',z,caras:z.q?[{imagen:f+1,cara:'frente',q:z.q}]:[],foto:f+1})}
 if(nue.length===1){nue[0].ask=num($('precio').value);if(dor[0]){nue[0].caras.push(dor[0]);const p=nue[0].pruebas.find(p=>p.n==='Dorso');if(p){p.e='nose';p.d='Lo tengo, pero comparar el azul y las letras es cosa tuya.';nue[0].dorso=true}}}
@@ -382,7 +382,7 @@ c?.hot?.snapshot(()=>({items:items.map(({ret,z,...t})=>t),resumen,v:Object.fromE
 if(c?.hot?.ready)c.hot.ready(start);
 c?.use?.('sample').then(s=>sample=s).catch(()=>{});
 // el programa se prepara al abrir la página, para que la foto no tenga que esperar
-if(!navigator.connection?.saveData)setTimeout(()=>Motor.cargar().then(()=>Motor.refuerza(4)).catch(()=>{}),400);
+if(!navigator.connection?.saveData)setTimeout(()=>Motor.cargar().then(()=>Motor.masObreros(2)).then(()=>Motor.refuerza(4)).catch(()=>{}),400);
 Album.datos().then(()=>{if(items.length)pintaAl()}).catch(()=>{});
 if(!c?.use)Album.conecta(null);
 c?.use?.('db').then(d=>{db=d;Album.conecta(d);d?.collection('pruebas').onSnapshot(s=>{pruebas=s.docs.map(x=>x.data());marcador()},()=>{})}).catch(()=>Album.conecta(null));
@@ -391,4 +391,4 @@ c?.use?.('db').then(d=>{db=d;Album.conecta(d);d?.collection('pruebas').onSnapsho
 
 </html>
 
-<script>{const V='c40079ad',mira=async()=>{try{const n=(await(await fetch('version.json',{cache:'no-store'})).json()).v;if(n===V||document.getElementById('nv'))return;const ir=()=>location.replace(location.pathname+'?v='+n);let ya='';try{ya=sessionStorage.criba_v;sessionStorage.criba_v=n}catch{}const libre=document.getElementById('out').hidden&&!document.querySelector('dialog[open]')&&!document.getElementById('go').disabled&&Date.now()-T0<8000;if(libre&&ya!==n)return ir();const d=document.createElement('div');d.id='nv';d.setAttribute('role','status');d.innerHTML='<span>Hay una versión nueva.</span><button>Actualizar</button>';d.querySelector('button').onclick=ir;document.body.append(d)}catch{}},T0=Date.now();mira();document.addEventListener('visibilitychange',()=>{if(!document.hidden)mira()})}</script>
+<script>{const V='501acd82',mira=async()=>{try{const n=(await(await fetch('version.json',{cache:'no-store'})).json()).v;if(n===V||document.getElementById('nv'))return;const ir=()=>location.replace(location.pathname+'?v='+n);let ya='';try{ya=sessionStorage.criba_v;sessionStorage.criba_v=n}catch{}const libre=document.getElementById('out').hidden&&!document.querySelector('dialog[open]')&&!document.getElementById('go').disabled&&Date.now()-T0<8000;if(libre&&ya!==n)return ir();const d=document.createElement('div');d.id='nv';d.setAttribute('role','status');d.innerHTML='<span>Hay una versión nueva.</span><button>Actualizar</button>';d.querySelector('button').onclick=ir;document.body.append(d)}catch{}},T0=Date.now();mira();document.addEventListener('visibilitychange',()=>{if(!document.hidden)mira()})}</script>
