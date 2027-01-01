@@ -45,6 +45,8 @@ out.sort((a,b)=>b.s-a.s);const g=[];for(const o of out){const c=cen(o.q);const d
 const gr=g.filter(a=>!g.some(b=>b!==a&&b[0].area>a[0].area*1.6&&b[0].s>.5&&dentro(cen(a[0].q),b[0].q)&&!esMarco(b[0],g)));
 function esMarco(b,g){const d=g.filter(a=>a[0]!==b&&a[0].area<b.area*.5&&a[0].area>b.area*.05&&dentro(cen(a[0].q),b.q));return d.length>=3&&(d.length>5||d.reduce((t,a)=>t+a[0].area,0)>b.area*.38)}
 const top=Math.max(0,...gr.map(x=>x[0].s));const fin=gr.filter(x=>!esMarco(x[0],g)&&(gr.length<2||x[0].s>top-.6)&&x[0].w>Math.min(W,H)*.075);
+// con una carta que ocupa buena parte de la foto, lo mucho más pequeño es fondo
+{const M=Math.max(0,...fin.map(x=>x[0].area));if(M>W*H*.2)for(let i=fin.length;i--;)if(fin[i][0].area<M*.3)fin.splice(i,1)}
 // si todas miden parecido y una sale a la mitad, es que se cogió solo el dibujo o el texto: se busca su borde entero
 if(fin.length>3){const A=fin.map(x=>x[0].area).sort((a,b)=>a-b)[fin.length>>1];for(const x of fin)if(x[0].area<A*.7){const c=cen(x[0].q),e=out.filter(o=>o.area>A*.78&&o.area<A*1.3&&o.s>.8&&dentro(c,o.q)&&!fin.some(y=>y!==x&&dentro(cen(y[0].q),o.q)))[0];if(e)x.splice(1,0,e)}}
 // captura o foto donde la carta llena la imagen: los recuadros del dibujo no son cartas, se lee la imagen entera
@@ -134,7 +136,7 @@ for(const i of lista){const c=cat.cards[i],S=cat.sets[c[0]],p=pts.get(i)||{s:0,n
 if(p.nom&&cob<(c[6]&&!ps?1:.5)){p.s-=p.nom;p.nom=0}// un entrenador de nombre muy corto (Rea, Mel, León) sale solo por casualidad en cualquier ruido
 if(!c[2]&&p.nom&&!c[3].some(v=>norm(v).split(' ').some(w=>w.length>4&&vis.has(w)))){p.s-=p.nom*.5;p.nom*=.5}
 if(antes.size&&p.nom&&!n&&c[3].some(v=>antes.has(norm(v)))){p.s-=p.nom*.8;p.nom*=.2}
-if(!n&&!junt&&!p.nom&&p.ata<9)continue;const cod=r.cod.has(S[0]),nc=cod&&r.sueltos.has(c[1]);let s=p.s+(junt?9+Math.min(3,pri.get(L)||0):0)+(cola?8:0)+(n?14:tot.has(String(S[3]))?3:0)+(ps?4:0)+(cod?5:0)+(nc&&!n?9:0);if(p.nom>5&&p.ata>9)s+=6;const ex=c[3].concat(c[4].flatMap(a=>a[0].slice(0,1))).length;s-=Math.min(3,ex*.1);res.push({i,s,n:n||nc||junt||cola,firme:n||nc,cod,ps,nom:p.nom,ata:p.ata,np:p.np})}
+if(!n&&!junt&&!p.nom&&p.ata<9)continue;const cod=r.cod.has(S[0]),nc=cod&&r.sueltos.has(c[1]);let s=p.s+(junt?9+Math.min(3,pri.get(L)||0):0)+(cola?8:0)+(n?14:tot.has(String(S[3]))?3:0)+(ps?4:0)+(cod?5:0)+(nc&&!n?9:0);if(p.nom>5&&p.ata>9&&cob===1)s+=6;const ex=c[3].concat(c[4].flatMap(a=>a[0].slice(0,1))).length;s-=Math.min(3,ex*.1);res.push({i,s,n:n||nc||junt||cola,firme:n||nc,cod,ps,nom:p.nom,ata:p.ata,np:p.np,medio:cob<1})}
 res.sort((a,b)=>b.s-a.s);return res.slice(0,6)}
 const ficha=i=>{const c=cat.cards[i],S=cat.sets[c[0]];return{id:S[0]+'-'+c[1],nombre:c[3][0],nombres:c[3],coleccion:S[1],numero:c[1]+(S[3]?'/'+S[3]:''),anio:S[4],ps:c[2],ataques:c[4].map(a=>({nombre:a[0][0],nombres:a[0],dano:a[1]})),ilustrador:c[5],marca:c[8],codigo:S[5]}};
 
@@ -207,7 +209,7 @@ function decidir(cn,mejor){
 const {r,m,q}=mejor,A=m[0]||null,med=mejor.cv?medir(mejor.cv,dist([q[0][0]*cn.width,q[0][1]*cn.height],[q[1][0]*cn.width,q[1][1]*cn.height])):{nitidez:999,brillo:0,ancho:999,centrado:null};
 if(A&&!A.n&&A.cod&&(A.nom||A.ata>14)){const c0=cat.cards[A.i];if(cat.cards.filter(c=>c[0]===c0[0]&&c[3][0]===c0[3][0]).length===1)A.n=A.firme=true}
 const empate=A?m.filter(x=>x.s>A.s-1.5):[],leg=r.pal.filter(w=>w.c>65&&w.t.replace(/[^a-z]/gi,'').length>3).length,sen=[],falta=[];
-const maxPs=380,psMal=r.psw.filter(p=>p>maxPs&&p<=999);const F=A&&ficha(A.i),rival=A&&m.find(x=>cat.cards[x.i][3][0]!==cat.cards[A.i][3][0]&&!(A.nom>9&&F.nombre.startsWith(cat.cards[x.i][3][0]+' '))&&!(r.asia&&norm(F.nombre).includes(norm(cat.cards[x.i][3][0]).split(' ')[0]))),fiable=!!A&&(!r.asia||A.n&&(A.nom>7||A.ps||A.cod)||A.ps||A.ent)&&(!r.franja||r.asia||A.n||A.nom>0&&(A.ps||A.ata>6))&&(A.n?(A.nom>0||A.ps||A.ata>0):A.nom>0&&(!rival||rival.s<A.s-(r.asia?1:1.5))&&(cat.cards[A.i][6]?A.ata>3||A.nom>7:A.nom>7||A.ata>6||(A.ps||A.largo)&&(r.asia||A.ata>3)));
+const maxPs=380,psMal=r.psw.filter(p=>p>maxPs&&p<=999);const F=A&&ficha(A.i),rival=A&&m.find(x=>cat.cards[x.i][3][0]!==cat.cards[A.i][3][0]&&!(A.nom>9&&F.nombre.startsWith(cat.cards[x.i][3][0]+' '))&&!(r.asia&&norm(F.nombre).includes(norm(cat.cards[x.i][3][0]).split(' ')[0]))),fiable=!!A&&!(A.medio&&!A.n&&!A.ps&&A.ata<14)&&(!r.asia||A.n&&(A.nom>7||A.ps||A.cod)||A.ps||A.ent)&&(!r.franja||r.asia||A.n||A.nom>0&&(A.ps||A.ata>6))&&(A.n?(A.nom>0||A.ps||A.ata>0):A.nom>0&&(!rival||rival.s<A.s-(r.asia?1:1.5))&&(cat.cards[A.i][6]?A.ata>3||A.nom>7:A.nom>7||A.ata>6||(A.ps||A.largo)&&(r.asia||A.ata>3)));
 if(psMal.length&&!r.ps.some(p=>p<=maxPs&&p%10===0&&p>=30))sen.push(`Pone ${psMal[0]} PS. Ninguna carta oficial pasa de ${maxPs}.`);
 if(/(attack|defen[cs]e|ataque|defensa)\s*[:.]?\s*\d{4,}/i.test(r.texto))sen.push('Lleva cifras de «Attack» o «Defense». Las cartas oficiales no las tienen.');
 if(r.pal.some(w=>w.c>(psMal.length||r.pal.some(v=>v.c>80&&/^[3-9]\d{2}$/.test(v.t)&&+v.t>maxPs)?55:75)+(r.franja?12:0)&&/^\d{3}Kk?$/.test(w.t))||(r.texto.match(/\b\d{3}\s?K\b/g)||[]).length>1)sen.push('Hay daños con «K», como 500K. No existen en cartas oficiales.');
