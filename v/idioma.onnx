@@ -1,9 +1,9 @@
 
-pytorch2.16.0+cu132:¤Ğ,
-ö
+pytorch2.16.0+cu132:µò,
+•
 x
 m.f.0.0.weight
-m.f.0.0.weight_biasgetitemnode_Conv_130"Conv*
+m.f.0.0.weight_biasgetitemnode_Conv_135"Conv*
 group *
 pads@@@@ *
 auto_pad"NOTSET *
@@ -14,9 +14,9 @@
 !pkg.onnxscript.rewriter.rule_name1FuseBatchNormIntoConv, RemoveOptionalBiasFromConvJó
 pkg.torch.onnx.class_hierarchyĞ['__main__.S', 'entrena2.Red2', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']J¤
 pkg.torch.onnx.fx_node‰%_native_batch_norm_legit_no_training : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d, %p_m_f_0_1_weight, %p_m_f_0_1_bias, %b_m_f_0_1_running_mean, %b_m_f_0_1_running_var, 0.1, 1e-05), kwargs = {})Jj
-pkg.torch.onnx.name_scopesL['', 'm', 'm.f', 'm.f.0', 'm.f.0.1', '_native_batch_norm_legit_no_training']JÉ
-pkg.torch.onnx.stack_traceªFile "/home/claude/idi/exp.py", line 7, in forward
-    def forward(s,x):p=s.m(x)[0];return torch.logsumexp(p[:,1:],1)-p[:,0]
+pkg.torch.onnx.name_scopesL['', 'm', 'm.f', 'm.f.0', 'm.f.0.1', '_native_batch_norm_legit_no_training']Jè
+pkg.torch.onnx.stack_traceÉFile "/home/claude/idi/exp.py", line 7, in forward
+    def forward(s,x):p=s.m(x)[0];return torch.stack([torch.logsumexp(p[:,1:],1)-p[:,0],p[:,2]-p[:,1]],1)
   File "/home/claude/idi/entrena2.py", line 7, in forward
     f=s.f(x);l=s.c(f).flatten(2);a=s.a(f).flatten(2);w=torch.softmax(a,2);return (l*w).sum(2),torch.logsumexp(a,2)[:,0]
   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/container.py", line 259, in forward
@@ -25,15 +25,14 @@
     input = module(input)
   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/batchnorm.py", line 210, in forward
     return F.batch_norm(
-î
-
+
 getitemrelu	node_relu"ReluJÅ
 	namespace·: __main__.S/m: entrena2.Red2/m.f: torch.nn.modules.container.Sequential/m.f.0: torch.nn.modules.container.Sequential/m.f.0.2: torch.nn.modules.activation.ReLU/relu: aten.relu.defaultJÍ
 pkg.torch.onnx.class_hierarchyª['__main__.S', 'entrena2.Red2', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']J„
 pkg.torch.onnx.fx_nodej%relu : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem,), kwargs = {})JJ
-pkg.torch.onnx.name_scopes,['', 'm', 'm.f', 'm.f.0', 'm.f.0.2', 'relu']Jà
-pkg.torch.onnx.stack_traceÁFile "/home/claude/idi/exp.py", line 7, in forward
-    def forward(s,x):p=s.m(x)[0];return torch.logsumexp(p[:,1:],1)-p[:,0]
+pkg.torch.onnx.name_scopes,['', 'm', 'm.f', 'm.f.0', 'm.f.0.2', 'relu']Jÿ
+pkg.torch.onnx.stack_traceàFile "/home/claude/idi/exp.py", line 7, in forward
+    def forward(s,x):p=s.m(x)[0];return torch.stack([torch.logsumexp(p[:,1:],1)-p[:,0],p[:,2]-p[:,1]],1)
   File "/home/claude/idi/entrena2.py", line 7, in forward
     f=s.f(x);l=s.c(f).flatten(2);a=s.a(f).flatten(2);w=torch.softmax(a,2);return (l*w).sum(2),torch.logsumexp(a,2)[:,0]
   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/container.py", line 259, in forward
@@ -42,10 +41,10 @@
     input = module(input)
   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/activation.py", line 143, in forward
     return F.relu(input, inplace=self.inplace)
-ƒ
+¢
 relu
 m.f.1.0.weight
-m.f.1.0.weight_bias	getitem_3node_Conv_132"Conv*
+m.f.1.0.weight_bias	getitem_3node_Conv_137"Conv*
 group *
 pads@@@@ *
 auto_pad"NOTSET *
@@ -56,9 +55,9 @@
 !pkg.onnxscript.rewriter.rule_name1FuseBatchNormIntoConv, RemoveOptionalBiasFromConvJó
 pkg.torch.onnx.class_hierarchyĞ['__main__.S', 'entrena2.Red2', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']J¨
 pkg.torch.onnx.fx_node%_native_batch_norm_legit_no_training_1 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_1, %p_m_f_1_1_weight, %p_m_f_1_1_bias, %b_m_f_1_1_running_mean, %b_m_f_1_1_running_var, 0.1, 1e-05), kwargs = {})Jl
-pkg.torch.onnx.name_scopesN['', 'm', 'm.f', 'm.f.1', 'm.f.1.1', '_native_batch_norm_legit_no_training_1']JÉ
-pkg.torch.onnx.stack_traceªFile "/home/claude/idi/exp.py", line 7, in forward
-    def forward(s,x):p=s.m(x)[0];return torch.logsumexp(p[:,1:],1)-p[:,0]
+pkg.torch.onnx.name_scopesN['', 'm', 'm.f', 'm.f.1', 'm.f.1.1', '_native_batch_norm_legit_no_training_1']Jè
+pkg.torch.onnx.stack_traceÉFile "/home/claude/idi/exp.py", line 7, in forward
+    def forward(s,x):p=s.m(x)[0];return torch.stack([torch.logsumexp(p[:,1:],1)-p[:,0],p[:,2]-p[:,1]],1)
   File "/home/claude/idi/entrena2.py", line 7, in forward
     f=s.f(x);l=s.c(f).flatten(2);a=s.a(f).flatten(2);w=torch.softmax(a,2);return (l*w).sum(2),torch.logsumexp(a,2)[:,0]
   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/container.py", line 259, in forward
@@ -67,15 +66,14 @@
     input = module(input)
   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/batchnorm.py", line 210, in forward
     return F.batch_norm(
-ü
-
+›
 	getitem_3relu_1node_relu_1"ReluJÇ
 	namespace¹: __main__.S/m: entrena2.Red2/m.f: torch.nn.modules.container.Sequential/m.f.1: torch.nn.modules.container.Sequential/m.f.1.2: torch.nn.modules.activation.ReLU/relu_1: aten.relu.defaultJÍ
 pkg.torch.onnx.class_hierarchyª['__main__.S', 'entrena2.Red2', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']Jˆ
 pkg.torch.onnx.fx_noden%relu_1 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_3,), kwargs = {})JL
-pkg.torch.onnx.name_scopes.['', 'm', 'm.f', 'm.f.1', 'm.f.1.2', 'relu_1']Jà
-pkg.torch.onnx.stack_traceÁFile "/home/claude/idi/exp.py", line 7, in forward
-    def forward(s,x):p=s.m(x)[0];return torch.logsumexp(p[:,1:],1)-p[:,0]
+pkg.torch.onnx.name_scopes.['', 'm', 'm.f', 'm.f.1', 'm.f.1.2', 'relu_1']Jÿ
+pkg.torch.onnx.stack_traceàFile "/home/claude/idi/exp.py", line 7, in forward
+    def forward(s,x):p=s.m(x)[0];return torch.stack([torch.logsumexp(p[:,1:],1)-p[:,0],p[:,2]-p[:,1]],1)
   File "/home/claude/idi/entrena2.py", line 7, in forward
     f=s.f(x);l=s.c(f).flatten(2);a=s.a(f).flatten(2);w=torch.softmax(a,2);return (l*w).sum(2),torch.logsumexp(a,2)[:,0]
   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/container.py", line 259, in forward
@@ -84,10 +82,10 @@
     input = module(input)
   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/activation.py", line 143, in forward
     return F.relu(input, inplace=self.inplace)
-…
+¤
 relu_1
 m.f.2.0.weight
-m.f.2.0.weight_bias	getitem_6node_Conv_134"Conv*
+m.f.2.0.weight_bias	getitem_6node_Conv_139"Conv*
 group *
 pads@@@@ *
 auto_pad"NOTSET *
@@ -98,9 +96,9 @@
 !pkg.onnxscript.rewriter.rule_name1FuseBatchNormIntoConv, RemoveOptionalBiasFromConvJó
 pkg.torch.onnx.class_hierarchyĞ['__main__.S', 'entrena2.Red2', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']J¨
 pkg.torch.onnx.fx_node%_native_batch_norm_legit_no_training_2 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_2, %p_m_f_2_1_weight, %p_m_f_2_1_bias, %b_m_f_2_1_running_mean, %b_m_f_2_1_running_var, 0.1, 1e-05), kwargs = {})Jl
-pkg.torch.onnx.name_scopesN['', 'm', 'm.f', 'm.f.2', 'm.f.2.1', '_native_batch_norm_legit_no_training_2']JÉ
-pkg.torch.onnx.stack_traceªFile "/home/claude/idi/exp.py", line 7, in forward
-    def forward(s,x):p=s.m(x)[0];return torch.logsumexp(p[:,1:],1)-p[:,0]
+pkg.torch.onnx.name_scopesN['', 'm', 'm.f', 'm.f.2', 'm.f.2.1', '_native_batch_norm_legit_no_training_2']Jè
+pkg.torch.onnx.stack_traceÉFile "/home/claude/idi/exp.py", line 7, in forward
+    def forward(s,x):p=s.m(x)[0];return torch.stack([torch.logsumexp(p[:,1:],1)-p[:,0],p[:,2]-p[:,1]],1)
   File "/home/claude/idi/entrena2.py", line 7, in forward
     f=s.f(x);l=s.c(f).flatten(2);a=s.a(f).flatten(2);w=torch.softmax(a,2);return (l*w).sum(2),torch.logsumexp(a,2)[:,0]
   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/container.py", line 259, in forward
@@ -109,15 +107,14 @@
     input = module(input)
   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/batchnorm.py", line 210, in forward
     return F.batch_norm(
-ü
-
+›
 	getitem_6relu_2node_relu_2"ReluJÇ
 	namespace¹: __main__.S/m: entrena2.Red2/m.f: torch.nn.modules.container.Sequential/m.f.2: torch.nn.modules.container.Sequential/m.f.2.2: torch.nn.modules.activation.ReLU/relu_2: aten.relu.defaultJÍ
 pkg.torch.onnx.class_hierarchyª['__main__.S', 'entrena2.Red2', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']Jˆ
 pkg.torch.onnx.fx_noden%relu_2 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_6,), kwargs = {})JL
-pkg.torch.onnx.name_scopes.['', 'm', 'm.f', 'm.f.2', 'm.f.2.2', 'relu_2']Jà
-pkg.torch.onnx.stack_traceÁFile "/home/claude/idi/exp.py", line 7, in forward
-    def forward(s,x):p=s.m(x)[0];return torch.logsumexp(p[:,1:],1)-p[:,0]
+pkg.torch.onnx.name_scopes.['', 'm', 'm.f', 'm.f.2', 'm.f.2.2', 'relu_2']Jÿ
+pkg.torch.onnx.stack_traceàFile "/home/claude/idi/exp.py", line 7, in forward
+    def forward(s,x):p=s.m(x)[0];return torch.stack([torch.logsumexp(p[:,1:],1)-p[:,0],p[:,2]-p[:,1]],1)
   File "/home/claude/idi/entrena2.py", line 7, in forward
     f=s.f(x);l=s.c(f).flatten(2);a=s.a(f).flatten(2);w=torch.softmax(a,2);return (l*w).sum(2),torch.logsumexp(a,2)[:,0]
   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/container.py", line 259, in forward
@@ -126,10 +123,10 @@
     input = module(input)
   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/activation.py", line 143, in forward
     return F.relu(input, inplace=self.inplace)
-…
+¤
 relu_2
 m.f.3.0.weight
-m.f.3.0.weight_bias	getitem_9node_Conv_136"Conv*
+m.f.3.0.weight_bias	getitem_9node_Conv_141"Conv*
 group *
 pads@@@@ *
 auto_pad"NOTSET *
@@ -140,9 +137,9 @@
 !pkg.onnxscript.rewriter.rule_name1FuseBatchNormIntoConv, RemoveOptionalBiasFromConvJó
 pkg.torch.onnx.class_hierarchyĞ['__main__.S', 'entrena2.Red2', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']J¨
 pkg.torch.onnx.fx_node%_native_batch_norm_legit_no_training_3 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_3, %p_m_f_3_1_weight, %p_m_f_3_1_bias, %b_m_f_3_1_running_mean, %b_m_f_3_1_running_var, 0.1, 1e-05), kwargs = {})Jl
-pkg.torch.onnx.name_scopesN['', 'm', 'm.f', 'm.f.3', 'm.f.3.1', '_native_batch_norm_legit_no_training_3']JÉ
-pkg.torch.onnx.stack_traceªFile "/home/claude/idi/exp.py", line 7, in forward
-    def forward(s,x):p=s.m(x)[0];return torch.logsumexp(p[:,1:],1)-p[:,0]
+pkg.torch.onnx.name_scopesN['', 'm', 'm.f', 'm.f.3', 'm.f.3.1', '_native_batch_norm_legit_no_training_3']Jè
+pkg.torch.onnx.stack_traceÉFile "/home/claude/idi/exp.py", line 7, in forward
+    def forward(s,x):p=s.m(x)[0];return torch.stack([torch.logsumexp(p[:,1:],1)-p[:,0],p[:,2]-p[:,1]],1)
   File "/home/claude/idi/entrena2.py", line 7, in forward
     f=s.f(x);l=s.c(f).flatten(2);a=s.a(f).flatten(2);w=torch.softmax(a,2);return (l*w).sum(2),torch.logsumexp(a,2)[:,0]
   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/container.py", line 259, in forward
@@ -151,15 +148,14 @@
     input = module(input)
   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/batchnorm.py", line 210, in forward
     return F.batch_norm(
-ü
-
+›
 	getitem_9relu_3node_relu_3"ReluJÇ
 	namespace¹: __main__.S/m: entrena2.Red2/m.f: torch.nn.modules.container.Sequential/m.f.3: torch.nn.modules.container.Sequential/m.f.3.2: torch.nn.modules.activation.ReLU/relu_3: aten.relu.defaultJÍ
 pkg.torch.onnx.class_hierarchyª['__main__.S', 'entrena2.Red2', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']Jˆ
 pkg.torch.onnx.fx_noden%relu_3 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_9,), kwargs = {})JL
-pkg.torch.onnx.name_scopes.['', 'm', 'm.f', 'm.f.3', 'm.f.3.2', 'relu_3']Jà
-pkg.torch.onnx.stack_traceÁFile "/home/claude/idi/exp.py", line 7, in forward
-    def forward(s,x):p=s.m(x)[0];return torch.logsumexp(p[:,1:],1)-p[:,0]
+pkg.torch.onnx.name_scopes.['', 'm', 'm.f', 'm.f.3', 'm.f.3.2', 'relu_3']Jÿ
+pkg.torch.onnx.stack_traceàFile "/home/claude/idi/exp.py", line 7, in forward
+    def forward(s,x):p=s.m(x)[0];return torch.stack([torch.logsumexp(p[:,1:],1)-p[:,0],p[:,2]-p[:,1]],1)
   File "/home/claude/idi/entrena2.py", line 7, in forward
     f=s.f(x);l=s.c(f).flatten(2);a=s.a(f).flatten(2);w=torch.softmax(a,2);return (l*w).sum(2),torch.logsumexp(a,2)[:,0]
   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/container.py", line 259, in forward
@@ -168,11 +164,11 @@
     input = module(input)
   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/activation.py", line 143, in forward
     return F.relu(input, inplace=self.inplace)
-†
+¥
 relu_3
 m.f.4.0.weight
 m.f.4.0.weight_bias
-getitem_12node_Conv_138"Conv*
+getitem_12node_Conv_143"Conv*
 group *
 pads@@@@ *
 auto_pad"NOTSET *
@@ -183,9 +179,9 @@ getitem_12node_Conv_138"Conv*
 !pkg.onnxscript.rewriter.rule_name1FuseBatchNormIntoConv, RemoveOptionalBiasFromConvJó
 pkg.torch.onnx.class_hierarchyĞ['__main__.S', 'entrena2.Red2', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']J¨
 pkg.torch.onnx.fx_node%_native_batch_norm_legit_no_training_4 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_4, %p_m_f_4_1_weight, %p_m_f_4_1_bias, %b_m_f_4_1_running_mean, %b_m_f_4_1_running_var, 0.1, 1e-05), kwargs = {})Jl
-pkg.torch.onnx.name_scopesN['', 'm', 'm.f', 'm.f.4', 'm.f.4.1', '_native_batch_norm_legit_no_training_4']JÉ
-pkg.torch.onnx.stack_traceªFile "/home/claude/idi/exp.py", line 7, in forward
-    def forward(s,x):p=s.m(x)[0];return torch.logsumexp(p[:,1:],1)-p[:,0]
+pkg.torch.onnx.name_scopesN['', 'm', 'm.f', 'm.f.4', 'm.f.4.1', '_native_batch_norm_legit_no_training_4']Jè
+pkg.torch.onnx.stack_traceÉFile "/home/claude/idi/exp.py", line 7, in forward
+    def forward(s,x):p=s.m(x)[0];return torch.stack([torch.logsumexp(p[:,1:],1)-p[:,0],p[:,2]-p[:,1]],1)
   File "/home/claude/idi/entrena2.py", line 7, in forward
     f=s.f(x);l=s.c(f).flatten(2);a=s.a(f).flatten(2);w=torch.softmax(a,2);return (l*w).sum(2),torch.logsumexp(a,2)[:,0]
   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/container.py", line 259, in forward
@@ -194,16 +190,15 @@ getitem_12node_Conv_138"Conv*
     input = module(input)
   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/batchnorm.py", line 210, in forward
     return F.batch_norm(
-ş
-
+
 
 getitem_12relu_4node_relu_4"ReluJÇ
 	namespace¹: __main__.S/m: entrena2.Red2/m.f: torch.nn.modules.container.Sequential/m.f.4: torch.nn.modules.container.Sequential/m.f.4.2: torch.nn.modules.activation.ReLU/relu_4: aten.relu.defaultJÍ
 pkg.torch.onnx.class_hierarchyª['__main__.S', 'entrena2.Red2', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']J‰
 pkg.torch.onnx.fx_nodeo%relu_4 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_12,), kwargs = {})JL
-pkg.torch.onnx.name_scopes.['', 'm', 'm.f', 'm.f.4', 'm.f.4.2', 'relu_4']Jà
-pkg.torch.onnx.stack_traceÁFile "/home/claude/idi/exp.py", line 7, in forward
-    def forward(s,x):p=s.m(x)[0];return torch.logsumexp(p[:,1:],1)-p[:,0]
+pkg.torch.onnx.name_scopes.['', 'm', 'm.f', 'm.f.4', 'm.f.4.2', 'relu_4']Jÿ
+pkg.torch.onnx.stack_traceàFile "/home/claude/idi/exp.py", line 7, in forward
+    def forward(s,x):p=s.m(x)[0];return torch.stack([torch.logsumexp(p[:,1:],1)-p[:,0],p[:,2]-p[:,1]],1)
   File "/home/claude/idi/entrena2.py", line 7, in forward
     f=s.f(x);l=s.c(f).flatten(2);a=s.a(f).flatten(2);w=torch.softmax(a,2);return (l*w).sum(2),torch.logsumexp(a,2)[:,0]
   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/container.py", line 259, in forward
@@ -212,11 +207,11 @@ getitem_12relu_4node_relu_4"ReluJÇ
     input = module(input)
   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/activation.py", line 143, in forward
     return F.relu(input, inplace=self.inplace)
-†
+¥
 relu_4
 m.f.5.0.weight
 m.f.5.0.weight_bias
-getitem_15node_Conv_140"Conv*
+getitem_15node_Conv_145"Conv*
 group *
 pads@@@@ *
 auto_pad"NOTSET *
@@ -227,9 +222,9 @@ getitem_15node_Conv_140"Conv*
 !pkg.onnxscript.rewriter.rule_name1FuseBatchNormIntoConv, RemoveOptionalBiasFromConvJó
 pkg.torch.onnx.class_hierarchyĞ['__main__.S', 'entrena2.Red2', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']J¨
 pkg.torch.onnx.fx_node%_native_batch_norm_legit_no_training_5 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_5, %p_m_f_5_1_weight, %p_m_f_5_1_bias, %b_m_f_5_1_running_mean, %b_m_f_5_1_running_var, 0.1, 1e-05), kwargs = {})Jl
-pkg.torch.onnx.name_scopesN['', 'm', 'm.f', 'm.f.5', 'm.f.5.1', '_native_batch_norm_legit_no_training_5']JÉ
-pkg.torch.onnx.stack_traceªFile "/home/claude/idi/exp.py", line 7, in forward
-    def forward(s,x):p=s.m(x)[0];return torch.logsumexp(p[:,1:],1)-p[:,0]
+pkg.torch.onnx.name_scopesN['', 'm', 'm.f', 'm.f.5', 'm.f.5.1', '_native_batch_norm_legit_no_training_5']Jè
+pkg.torch.onnx.stack_traceÉFile "/home/claude/idi/exp.py", line 7, in forward
+    def forward(s,x):p=s.m(x)[0];return torch.stack([torch.logsumexp(p[:,1:],1)-p[:,0],p[:,2]-p[:,1]],1)
   File "/home/claude/idi/entrena2.py", line 7, in forward
     f=s.f(x);l=s.c(f).flatten(2);a=s.a(f).flatten(2);w=torch.softmax(a,2);return (l*w).sum(2),torch.logsumexp(a,2)[:,0]
   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/container.py", line 259, in forward
@@ -238,16 +233,15 @@ getitem_15node_Conv_140"Conv*
     input = module(input)
   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/batchnorm.py", line 210, in forward
     return F.batch_norm(
-ş
-
+
 
 getitem_15relu_5node_relu_5"ReluJÇ
 	namespace¹: __main__.S/m: entrena2.Red2/m.f: torch.nn.modules.container.Sequential/m.f.5: torch.nn.modules.container.Sequential/m.f.5.2: torch.nn.modules.activation.ReLU/relu_5: aten.relu.defaultJÍ
 pkg.torch.onnx.class_hierarchyª['__main__.S', 'entrena2.Red2', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']J‰
 pkg.torch.onnx.fx_nodeo%relu_5 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_15,), kwargs = {})JL
-pkg.torch.onnx.name_scopes.['', 'm', 'm.f', 'm.f.5', 'm.f.5.2', 'relu_5']Jà
-pkg.torch.onnx.stack_traceÁFile "/home/claude/idi/exp.py", line 7, in forward
-    def forward(s,x):p=s.m(x)[0];return torch.logsumexp(p[:,1:],1)-p[:,0]
+pkg.torch.onnx.name_scopes.['', 'm', 'm.f', 'm.f.5', 'm.f.5.2', 'relu_5']Jÿ
+pkg.torch.onnx.stack_traceàFile "/home/claude/idi/exp.py", line 7, in forward
+    def forward(s,x):p=s.m(x)[0];return torch.stack([torch.logsumexp(p[:,1:],1)-p[:,0],p[:,2]-p[:,1]],1)
   File "/home/claude/idi/entrena2.py", line 7, in forward
     f=s.f(x);l=s.c(f).flatten(2);a=s.a(f).flatten(2);w=torch.softmax(a,2);return (l*w).sum(2),torch.logsumexp(a,2)[:,0]
   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/container.py", line 259, in forward
@@ -256,11 +250,11 @@ getitem_15relu_5node_relu_5"ReluJÇ
     input = module(input)
   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/activation.py", line 143, in forward
     return F.relu(input, inplace=self.inplace)
-†
+¥
 relu_5
 m.f.6.0.weight
 m.f.6.0.weight_bias
-getitem_18node_Conv_142"Conv*
+getitem_18node_Conv_147"Conv*
 group *
 pads@@@@ *
 auto_pad"NOTSET *
@@ -271,9 +265,9 @@ getitem_18node_Conv_142"Conv*
 !pkg.onnxscript.rewriter.rule_name1FuseBatchNormIntoConv, RemoveOptionalBiasFromConvJó
 pkg.torch.onnx.class_hierarchyĞ['__main__.S', 'entrena2.Red2', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']J¨
 pkg.torch.onnx.fx_node%_native_batch_norm_legit_no_training_6 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_6, %p_m_f_6_1_weight, %p_m_f_6_1_bias, %b_m_f_6_1_running_mean, %b_m_f_6_1_running_var, 0.1, 1e-05), kwargs = {})Jl
-pkg.torch.onnx.name_scopesN['', 'm', 'm.f', 'm.f.6', 'm.f.6.1', '_native_batch_norm_legit_no_training_6']JÉ
-pkg.torch.onnx.stack_traceªFile "/home/claude/idi/exp.py", line 7, in forward
-    def forward(s,x):p=s.m(x)[0];return torch.logsumexp(p[:,1:],1)-p[:,0]
+pkg.torch.onnx.name_scopesN['', 'm', 'm.f', 'm.f.6', 'm.f.6.1', '_native_batch_norm_legit_no_training_6']Jè
+pkg.torch.onnx.stack_traceÉFile "/home/claude/idi/exp.py", line 7, in forward
+    def forward(s,x):p=s.m(x)[0];return torch.stack([torch.logsumexp(p[:,1:],1)-p[:,0],p[:,2]-p[:,1]],1)
   File "/home/claude/idi/entrena2.py", line 7, in forward
     f=s.f(x);l=s.c(f).flatten(2);a=s.a(f).flatten(2);w=torch.softmax(a,2);return (l*w).sum(2),torch.logsumexp(a,2)[:,0]
   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/container.py", line 259, in forward
@@ -282,16 +276,15 @@ getitem_18node_Conv_142"Conv*
     input = module(input)
   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/batchnorm.py", line 210, in forward
     return F.batch_norm(
-ş
-
+
 
 getitem_18relu_6node_relu_6"ReluJÇ
 	namespace¹: __main__.S/m: entrena2.Red2/m.f: torch.nn.modules.container.Sequential/m.f.6: torch.nn.modules.container.Sequential/m.f.6.2: torch.nn.modules.activation.ReLU/relu_6: aten.relu.defaultJÍ
 pkg.torch.onnx.class_hierarchyª['__main__.S', 'entrena2.Red2', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']J‰
 pkg.torch.onnx.fx_nodeo%relu_6 : [num_users=2] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_18,), kwargs = {})JL
-pkg.torch.onnx.name_scopes.['', 'm', 'm.f', 'm.f.6', 'm.f.6.2', 'relu_6']Jà
-pkg.torch.onnx.stack_traceÁFile "/home/claude/idi/exp.py", line 7, in forward
-    def forward(s,x):p=s.m(x)[0];return torch.logsumexp(p[:,1:],1)-p[:,0]
+pkg.torch.onnx.name_scopes.['', 'm', 'm.f', 'm.f.6', 'm.f.6.2', 'relu_6']Jÿ
+pkg.torch.onnx.stack_traceàFile "/home/claude/idi/exp.py", line 7, in forward
+    def forward(s,x):p=s.m(x)[0];return torch.stack([torch.logsumexp(p[:,1:],1)-p[:,0],p[:,2]-p[:,1]],1)
   File "/home/claude/idi/entrena2.py", line 7, in forward
     f=s.f(x);l=s.c(f).flatten(2);a=s.a(f).flatten(2);w=torch.softmax(a,2);return (l*w).sum(2),torch.logsumexp(a,2)[:,0]
   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/container.py", line 259, in forward
@@ -300,7 +293,7 @@ getitem_18relu_6node_relu_6"ReluJÇ
     input = module(input)
   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/activation.py", line 143, in forward
     return F.relu(input, inplace=self.inplace)
-é
+ˆ	
 relu_6
 
 m.c.weight
@@ -314,26 +307,26 @@ m.c.weight
 	namespace]: __main__.S/m: entrena2.Red2/m.c: torch.nn.modules.conv.Conv2d/conv2d_7: aten.conv2d.defaultJx
 pkg.torch.onnx.class_hierarchyV['__main__.S', 'entrena2.Red2', 'torch.nn.modules.conv.Conv2d', 'aten.conv2d.default']J¥
 pkg.torch.onnx.fx_nodeŠ%conv2d_7 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%relu_6, %p_m_c_weight, %p_m_c_bias), kwargs = {})J:
-pkg.torch.onnx.name_scopes['', 'm', 'm.c', 'conv2d_7']Jê
-pkg.torch.onnx.stack_traceËFile "/home/claude/idi/exp.py", line 7, in forward
-    def forward(s,x):p=s.m(x)[0];return torch.logsumexp(p[:,1:],1)-p[:,0]
+pkg.torch.onnx.name_scopes['', 'm', 'm.c', 'conv2d_7']J‰
+pkg.torch.onnx.stack_traceêFile "/home/claude/idi/exp.py", line 7, in forward
+    def forward(s,x):p=s.m(x)[0];return torch.stack([torch.logsumexp(p[:,1:],1)-p[:,0],p[:,2]-p[:,1]],1)
   File "/home/claude/idi/entrena2.py", line 7, in forward
     f=s.f(x);l=s.c(f).flatten(2);a=s.a(f).flatten(2);w=torch.softmax(a,2);return (l*w).sum(2),torch.logsumexp(a,2)[:,0]
   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/conv.py", line 565, in forward
     return self._conv_forward(input, self.weight, self.bias)
-ğ
+
 conv2d_7
 val_84view	node_view"Reshape*
 	allowzero JB
 	namespace5: __main__.S/m: entrena2.Red2/view: aten.view.defaultJV
 pkg.torch.onnx.class_hierarchy4['__main__.S', 'entrena2.Red2', 'aten.view.default']J’
 pkg.torch.onnx.fx_nodex%view : [num_users=1] = call_function[target=torch.ops.aten.view.default](args = (%conv2d_7, [1, 4, 2520]), kwargs = {})J/
-pkg.torch.onnx.name_scopes['', 'm', 'view']JÍ
-pkg.torch.onnx.stack_trace®File "/home/claude/idi/exp.py", line 7, in forward
-    def forward(s,x):p=s.m(x)[0];return torch.logsumexp(p[:,1:],1)-p[:,0]
+pkg.torch.onnx.name_scopes['', 'm', 'view']Jì
+pkg.torch.onnx.stack_traceÍFile "/home/claude/idi/exp.py", line 7, in forward
+    def forward(s,x):p=s.m(x)[0];return torch.stack([torch.logsumexp(p[:,1:],1)-p[:,0],p[:,2]-p[:,1]],1)
   File "/home/claude/idi/entrena2.py", line 7, in forward
     f=s.f(x);l=s.c(f).flatten(2);a=s.a(f).flatten(2);w=torch.softmax(a,2);return (l*w).sum(2),torch.logsumexp(a,2)[:,0]
-é
+ˆ	
 relu_6
 
 m.a.weight
@@ -347,48 +340,48 @@ m.a.weight
 	namespace]: __main__.S/m: entrena2.Red2/m.a: torch.nn.modules.conv.Conv2d/conv2d_8: aten.conv2d.defaultJx
 pkg.torch.onnx.class_hierarchyV['__main__.S', 'entrena2.Red2', 'torch.nn.modules.conv.Conv2d', 'aten.conv2d.default']J¥
 pkg.torch.onnx.fx_nodeŠ%conv2d_8 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%relu_6, %p_m_a_weight, %p_m_a_bias), kwargs = {})J:
-pkg.torch.onnx.name_scopes['', 'm', 'm.a', 'conv2d_8']Jê
-pkg.torch.onnx.stack_traceËFile "/home/claude/idi/exp.py", line 7, in forward
-    def forward(s,x):p=s.m(x)[0];return torch.logsumexp(p[:,1:],1)-p[:,0]
+pkg.torch.onnx.name_scopes['', 'm', 'm.a', 'conv2d_8']J‰
+pkg.torch.onnx.stack_traceêFile "/home/claude/idi/exp.py", line 7, in forward
+    def forward(s,x):p=s.m(x)[0];return torch.stack([torch.logsumexp(p[:,1:],1)-p[:,0],p[:,2]-p[:,1]],1)
   File "/home/claude/idi/entrena2.py", line 7, in forward
     f=s.f(x);l=s.c(f).flatten(2);a=s.a(f).flatten(2);w=torch.softmax(a,2);return (l*w).sum(2),torch.logsumexp(a,2)[:,0]
   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/conv.py", line 565, in forward
     return self._conv_forward(input, self.weight, self.bias)
-ú
+™
 conv2d_8
 val_89view_1node_view_1"Reshape*
 	allowzero JD
 	namespace7: __main__.S/m: entrena2.Red2/view_1: aten.view.defaultJV
 pkg.torch.onnx.class_hierarchy4['__main__.S', 'entrena2.Red2', 'aten.view.default']J”
 pkg.torch.onnx.fx_nodez%view_1 : [num_users=1] = call_function[target=torch.ops.aten.view.default](args = (%conv2d_8, [1, 1, 2520]), kwargs = {})J1
-pkg.torch.onnx.name_scopes['', 'm', 'view_1']JÍ
-pkg.torch.onnx.stack_trace®File "/home/claude/idi/exp.py", line 7, in forward
-    def forward(s,x):p=s.m(x)[0];return torch.logsumexp(p[:,1:],1)-p[:,0]
+pkg.torch.onnx.name_scopes['', 'm', 'view_1']Jì
+pkg.torch.onnx.stack_traceÍFile "/home/claude/idi/exp.py", line 7, in forward
+    def forward(s,x):p=s.m(x)[0];return torch.stack([torch.logsumexp(p[:,1:],1)-p[:,0],p[:,2]-p[:,1]],1)
   File "/home/claude/idi/entrena2.py", line 7, in forward
     f=s.f(x);l=s.c(f).flatten(2);a=s.a(f).flatten(2);w=torch.softmax(a,2);return (l*w).sum(2),torch.logsumexp(a,2)[:,0]
-à
+ÿ
 view_1softmaxnode_softmax"Softmax*
 axis JD
 	namespace7: __main__.S/m: entrena2.Red2/softmax: aten.softmax.intJU
 pkg.torch.onnx.class_hierarchy3['__main__.S', 'entrena2.Red2', 'aten.softmax.int']J‡
 pkg.torch.onnx.fx_nodem%softmax : [num_users=1] = call_function[target=torch.ops.aten.softmax.int](args = (%view_1, 2), kwargs = {})J2
-pkg.torch.onnx.name_scopes['', 'm', 'softmax']JÍ
-pkg.torch.onnx.stack_trace®File "/home/claude/idi/exp.py", line 7, in forward
-    def forward(s,x):p=s.m(x)[0];return torch.logsumexp(p[:,1:],1)-p[:,0]
+pkg.torch.onnx.name_scopes['', 'm', 'softmax']Jì
+pkg.torch.onnx.stack_traceÍFile "/home/claude/idi/exp.py", line 7, in forward
+    def forward(s,x):p=s.m(x)[0];return torch.stack([torch.logsumexp(p[:,1:],1)-p[:,0],p[:,2]-p[:,1]],1)
   File "/home/claude/idi/entrena2.py", line 7, in forward
     f=s.f(x);l=s.c(f).flatten(2);a=s.a(f).flatten(2);w=torch.softmax(a,2);return (l*w).sum(2),torch.logsumexp(a,2)[:,0]
-Ä
+ã
 view
 softmaxmulnode_mul"MulJ?
 	namespace2: __main__.S/m: entrena2.Red2/mul: aten.mul.TensorJT
 pkg.torch.onnx.class_hierarchy2['__main__.S', 'entrena2.Red2', 'aten.mul.Tensor']J‡
 pkg.torch.onnx.fx_nodem%mul : [num_users=1] = call_function[target=torch.ops.aten.mul.Tensor](args = (%view, %softmax), kwargs = {})J.
-pkg.torch.onnx.name_scopes['', 'm', 'mul']JÍ
-pkg.torch.onnx.stack_trace®File "/home/claude/idi/exp.py", line 7, in forward
-    def forward(s,x):p=s.m(x)[0];return torch.logsumexp(p[:,1:],1)-p[:,0]
+pkg.torch.onnx.name_scopes['', 'm', 'mul']Jì
+pkg.torch.onnx.stack_traceÍFile "/home/claude/idi/exp.py", line 7, in forward
+    def forward(s,x):p=s.m(x)[0];return torch.stack([torch.logsumexp(p[:,1:],1)-p[:,0],p[:,2]-p[:,1]],1)
   File "/home/claude/idi/entrena2.py", line 7, in forward
     f=s.f(x);l=s.c(f).flatten(2);a=s.a(f).flatten(2);w=torch.softmax(a,2);return (l*w).sum(2),torch.logsumexp(a,2)[:,0]
-‰
+¨
 mul
 val_90sum_1
 node_sum_1"	ReduceSum*
@@ -396,13 +389,13 @@ node_sum_1"	ReduceSum*
 keepdims  JF
 	namespace9: __main__.S/m: entrena2.Red2/sum_1: aten.sum.dim_IntListJY
 pkg.torch.onnx.class_hierarchy7['__main__.S', 'entrena2.Red2', 'aten.sum.dim_IntList']Jˆ
-pkg.torch.onnx.fx_noden%sum_1 : [num_users=2] = call_function[target=torch.ops.aten.sum.dim_IntList](args = (%mul, [2]), kwargs = {})J0
-pkg.torch.onnx.name_scopes['', 'm', 'sum_1']JÍ
-pkg.torch.onnx.stack_trace®File "/home/claude/idi/exp.py", line 7, in forward
-    def forward(s,x):p=s.m(x)[0];return torch.logsumexp(p[:,1:],1)-p[:,0]
+pkg.torch.onnx.fx_noden%sum_1 : [num_users=4] = call_function[target=torch.ops.aten.sum.dim_IntList](args = (%mul, [2]), kwargs = {})J0
+pkg.torch.onnx.name_scopes['', 'm', 'sum_1']Jì
+pkg.torch.onnx.stack_traceÍFile "/home/claude/idi/exp.py", line 7, in forward
+    def forward(s,x):p=s.m(x)[0];return torch.stack([torch.logsumexp(p[:,1:],1)-p[:,0],p[:,2]-p[:,1]],1)
   File "/home/claude/idi/entrena2.py", line 7, in forward
     f=s.f(x);l=s.c(f).flatten(2);a=s.a(f).flatten(2);w=torch.softmax(a,2);return (l*w).sum(2),torch.logsumexp(a,2)[:,0]
-±
+Ñ
 sum_1
 val_94
 val_98
@@ -411,10 +404,10 @@ node_sum_1"	ReduceSum*
 	namespace': __main__.S/slice_1: aten.slice.TensorJE
 pkg.torch.onnx.class_hierarchy#['__main__.S', 'aten.slice.Tensor']J 
 pkg.torch.onnx.fx_node…%slice_1 : [num_users=1] = call_function[target=torch.ops.aten.slice.Tensor](args = (%sum_1, 1, 1, 9223372036854775807), kwargs = {})J-
-pkg.torch.onnx.name_scopes['', 'slice_1']Jš
-pkg.torch.onnx.stack_trace|File "/home/claude/idi/exp.py", line 7, in forward
-    def forward(s,x):p=s.m(x)[0];return torch.logsumexp(p[:,1:],1)-p[:,0]
-á
+pkg.torch.onnx.name_scopes['', 'slice_1']Jº
+pkg.torch.onnx.stack_trace›File "/home/claude/idi/exp.py", line 7, in forward
+    def forward(s,x):p=s.m(x)[0];return torch.stack([torch.logsumexp(p[:,1:],1)-p[:,0],p[:,2]-p[:,1]],1)
+
 slice_1
 val_94logsumexp_1node_logsumexp_1"ReduceLogSumExp*
 noop_with_empty_axes  *
@@ -422,28 +415,87 @@ node_sum_1"	ReduceSum*
 	namespace0: __main__.S/logsumexp_1: aten.logsumexp.defaultJJ
 pkg.torch.onnx.class_hierarchy(['__main__.S', 'aten.logsumexp.default']J”
 pkg.torch.onnx.fx_nodez%logsumexp_1 : [num_users=1] = call_function[target=torch.ops.aten.logsumexp.default](args = (%slice_1, [1]), kwargs = {})J1
-pkg.torch.onnx.name_scopes['', 'logsumexp_1']Jš
-pkg.torch.onnx.stack_trace|File "/home/claude/idi/exp.py", line 7, in forward
-    def forward(s,x):p=s.m(x)[0];return torch.logsumexp(p[:,1:],1)-p[:,0]
-‘
+pkg.torch.onnx.name_scopes['', 'logsumexp_1']Jº
+pkg.torch.onnx.stack_trace›File "/home/claude/idi/exp.py", line 7, in forward
+    def forward(s,x):p=s.m(x)[0];return torch.stack([torch.logsumexp(p[:,1:],1)-p[:,0],p[:,2]-p[:,1]],1)
+±
 sum_1
 val_104select_1node_select_1"Gather*
 axis J3
 	namespace&: __main__.S/select_1: aten.select.intJC
 pkg.torch.onnx.class_hierarchy!['__main__.S', 'aten.select.int']J‰
 pkg.torch.onnx.fx_nodeo%select_1 : [num_users=1] = call_function[target=torch.ops.aten.select.int](args = (%sum_1, 1, 0), kwargs = {})J.
-pkg.torch.onnx.name_scopes['', 'select_1']Jš
-pkg.torch.onnx.stack_trace|File "/home/claude/idi/exp.py", line 7, in forward
-    def forward(s,x):p=s.m(x)[0];return torch.logsumexp(p[:,1:],1)-p[:,0]
-ø
+pkg.torch.onnx.name_scopes['', 'select_1']Jº
+pkg.torch.onnx.stack_trace›File "/home/claude/idi/exp.py", line 7, in forward
+    def forward(s,x):p=s.m(x)[0];return torch.stack([torch.logsumexp(p[:,1:],1)-p[:,0],p[:,2]-p[:,1]],1)
+š
 logsumexp_1
-select_1ynode_sub"SubJ.
+select_1subnode_sub"SubJ.
 	namespace!: __main__.S/sub: aten.sub.TensorJC
 pkg.torch.onnx.class_hierarchy!['__main__.S', 'aten.sub.Tensor']J
 pkg.torch.onnx.fx_nodeu%sub : [num_users=1] = call_function[target=torch.ops.aten.sub.Tensor](args = (%logsumexp_1, %select_1), kwargs = {})J)
-pkg.torch.onnx.name_scopes['', 'sub']Jš
-pkg.torch.onnx.stack_trace|File "/home/claude/idi/exp.py", line 7, in forward
-    def forward(s,x):p=s.m(x)[0];return torch.logsumexp(p[:,1:],1)-p[:,0]
+pkg.torch.onnx.name_scopes['', 'sub']Jº
+pkg.torch.onnx.stack_trace›File "/home/claude/idi/exp.py", line 7, in forward
+    def forward(s,x):p=s.m(x)[0];return torch.stack([torch.logsumexp(p[:,1:],1)-p[:,0],p[:,2]-p[:,1]],1)
+±
+sum_1
+val_105select_2node_select_2"Gather*
+axis J3
+	namespace&: __main__.S/select_2: aten.select.intJC
+pkg.torch.onnx.class_hierarchy!['__main__.S', 'aten.select.int']J‰
+pkg.torch.onnx.fx_nodeo%select_2 : [num_users=1] = call_function[target=torch.ops.aten.select.int](args = (%sum_1, 1, 2), kwargs = {})J.
+pkg.torch.onnx.name_scopes['', 'select_2']Jº
+pkg.torch.onnx.stack_trace›File "/home/claude/idi/exp.py", line 7, in forward
+    def forward(s,x):p=s.m(x)[0];return torch.stack([torch.logsumexp(p[:,1:],1)-p[:,0],p[:,2]-p[:,1]],1)
+°
+sum_1
+val_91select_3node_select_3"Gather*
+axis J3
+	namespace&: __main__.S/select_3: aten.select.intJC
+pkg.torch.onnx.class_hierarchy!['__main__.S', 'aten.select.int']J‰
+pkg.torch.onnx.fx_nodeo%select_3 : [num_users=1] = call_function[target=torch.ops.aten.select.int](args = (%sum_1, 1, 1), kwargs = {})J.
+pkg.torch.onnx.name_scopes['', 'select_3']Jº
+pkg.torch.onnx.stack_trace›File "/home/claude/idi/exp.py", line 7, in forward
+    def forward(s,x):p=s.m(x)[0];return torch.stack([torch.logsumexp(p[:,1:],1)-p[:,0],p[:,2]-p[:,1]],1)
+
+select_2
+select_3sub_1
+node_sub_1"SubJ0
+	namespace#: __main__.S/sub_1: aten.sub.TensorJC
+pkg.torch.onnx.class_hierarchy!['__main__.S', 'aten.sub.Tensor']J
+pkg.torch.onnx.fx_nodet%sub_1 : [num_users=1] = call_function[target=torch.ops.aten.sub.Tensor](args = (%select_2, %select_3), kwargs = {})J+
+pkg.torch.onnx.name_scopes['', 'sub_1']Jº
+pkg.torch.onnx.stack_trace›File "/home/claude/idi/exp.py", line 7, in forward
+    def forward(s,x):p=s.m(x)[0];return torch.stack([torch.logsumexp(p[:,1:],1)-p[:,0],p[:,2]-p[:,1]],1)
+­
+sub
+val_94val_107node_Unsqueeze_107"	UnsqueezeJ3
+	namespace&: __main__.S/stack: aten.stack.defaultJF
+pkg.torch.onnx.class_hierarchy$['__main__.S', 'aten.stack.default']J
+pkg.torch.onnx.fx_nodet%stack : [num_users=1] = call_function[target=torch.ops.aten.stack.default](args = ([%sub, %sub_1], 1), kwargs = {})J+
+pkg.torch.onnx.name_scopes['', 'stack']Jº
+pkg.torch.onnx.stack_trace›File "/home/claude/idi/exp.py", line 7, in forward
+    def forward(s,x):p=s.m(x)[0];return torch.stack([torch.logsumexp(p[:,1:],1)-p[:,0],p[:,2]-p[:,1]],1)
+¯
+sub_1
+val_94val_109node_Unsqueeze_109"	UnsqueezeJ3
+	namespace&: __main__.S/stack: aten.stack.defaultJF
+pkg.torch.onnx.class_hierarchy$['__main__.S', 'aten.stack.default']J
+pkg.torch.onnx.fx_nodet%stack : [num_users=1] = call_function[target=torch.ops.aten.stack.default](args = ([%sub, %sub_1], 1), kwargs = {})J+
+pkg.torch.onnx.name_scopes['', 'stack']Jº
+pkg.torch.onnx.stack_trace›File "/home/claude/idi/exp.py", line 7, in forward
+    def forward(s,x):p=s.m(x)[0];return torch.stack([torch.logsumexp(p[:,1:],1)-p[:,0],p[:,2]-p[:,1]],1)
+®
+val_107
+val_109y
+node_stack"Concat*
+axis J3
+	namespace&: __main__.S/stack: aten.stack.defaultJF
+pkg.torch.onnx.class_hierarchy$['__main__.S', 'aten.stack.default']J
+pkg.torch.onnx.fx_nodet%stack : [num_users=1] = call_function[target=torch.ops.aten.stack.default](args = ([%sub, %sub_1], 1), kwargs = {})J+
+pkg.torch.onnx.name_scopes['', 'stack']Jº
+pkg.torch.onnx.stack_trace›File "/home/claude/idi/exp.py", line 7, in forward
+    def forward(s,x):p=s.m(x)[0];return torch.stack([torch.logsumexp(p[:,1:],1)-p[:,0],p[:,2]-p[:,1]],1)
 main_graph*İBm.f.0.0.weightJÀq²¿òæè>†c¿.??‰³¿—‰2¿(ƒô?–Æ?Ãï¾A¿mÉ™¿0ğ¿4Á@?ß·<W…ú¾z®ì?Èa¿fU’?¯¢¿ÓĞw¿Lc@~T¿k@k¿Ü¡P¿™>ğ?ç¢m>>4¿üDe»ûm‚?{ı©¿fÄ?»Gğ¼M¾¿C8L¿Éæ»?Ì©>˜\’¿ğ+¯¿ÄL§¾»†¤¿Ãò>8£©¾a>?@,ê?K”Ó?§Û?š™¿
 ¯@„¼Ò¾¹€¥¿¡ñ?E=§¿ù¹–>«9?ûh?’OR¿ˆœ¿›½s¾2ğĞ¿şj@7‡ÀÒ¡ş?¥Ñ
 @õG•>¨§$?{@ò 4?±–¾Š0¿÷©?{ÎÀ9Põ¿3cû=½>?•®¿­·?ÿœ¿×;Ë¿—®?¹æ°>&M ¾Ñ[v>Îœ€?õ_¿™rl??f¿•®¿Šm¦?ŞvI?òÓ¥¿÷¿JH¿x‘­> {‡?yT?,:Ç¾E½]‘¿nH;¿±#¿š&9¿h<ü?jÈÀS6	?4”Ï?Ã?9ä¹¿Ã¡a½‚¨•?ñiX¿zŒÔ>Üé¾íŸ¿”ÔE¿ìñ>Ãä¼(·?ã¶>Ç¡ª¾&7¿Â`à>|ıå>_>á~í¾É‹?j>?=ø»¥¬À?`È—¿âÁ˜¿aĞŠ¿üˆ¾He´?¾Ñ>²7=¶OÀ–‰>¹6Ø?ƒÀÿP˜? Ÿ?ğ-•?è6g½R+d¿*lBm.f.1.0.weightJ€lsñ‚º?<Íƒ9½®Š½]¢<¼X ½M@°½ÒdºÓÑ½=a¸§¼e¥¡=äû=sö£¼õ˜=Æ#±=j©¼pıå<!Üş=lÓõ¼k²¦¼q1P=‚•’½ËÛ;o¡°¼–ÆZ½!Í¼§²J<)¿›="iÓ=kyÍ;È•¿=…£Ô==*Lº»²á<4gH=Ø”<k¨û½Ÿq›½•£ ½N¨½ğÜöºbF=Ÿ½M½Zu‹=¹ƒÑ=œ¦½¾v³¼èŠ<‚šñ¼*=€æ™¼8¾ğº€<ğ”î¼¾¯½ÀjÍ»XÌ»R=½Ï¨Í<ì#S=M‰< N=<Ÿn=Ù2=Cí0<„íj;ö-=h6½-ªõ;úƒo½-‚½41½2¢µ=Ğ5>­R—=x‚—=XbÀ=6í=wSê9Øâ'=(”‹<rFã=} >R›=‚H=R”‘=®ŞÌ;ejü¼mw,=j·¼¸d·<Ûªh<@d4=a«Ä¼‡t7<.Y=â’š½ñ9$½<oã¼»*’½s9Ç¼Åÿ¼„;2N½%‹…½éáÑ;uŒ.½ü¸´¼l@½‘=X›˜="N½Šñ;ø³z=şe«ºµ|
@@ -2708,7 +2760,7 @@ m.a.weightJ€¾‚=ğ ™<HÎ¦½»×S=j»½š*>>Ö½ÛS =	Éq=@J‡=ùØ=ë¾°$m¾Ã!|¼Mr½CûD¾dßİ
 ?i.ˆ¾€Çç=$Æè?ÌÛ?•Ù>©[™?Íî? ¼?²¥©?^k‰?Hñ?*œ@Bm.f.4.0.weight_biasJ€DD?í
 ?$^Z>79Å¿"’Ç?±Ó¿¾?(µ>N¸?ÒÍ]?ù¶@¿ö©?í«??ô†>·Éé¾ªRŞ?VÎ>Êy?Ëà‚?İ#?àÅ?²B¸>ÆB5>^”3?¢/`?-O—?O#6?´©¿>š¾Ù9«?]ñ–?Ôáø½•[¿fÒa?=÷>|ëµ?ã‰?íDZ¾Ø?>È±?Ğ|?Ö½¿Û n¾ÆÅ¢?ºIY?PÙ›?µ¾±?@0!¿ÙQ•>R@Ä=âX?Òò?K¦?âÈ?àÚI=ì‡¦½Ê<’>_	@æu?£’Ë>0ˆ—?ŞJ?kgn¿T2´?*ÜPBm.f.5.0.weight_biasJÀjÆ,???‹µ @‚ˆ?¿¸'@ìÇ¥?ın£?in> ùQ?L@t?¹§?µ?&E©?Vrş¾fš‘?$šP?dS¯?îŠq?û¤”?\ké?îı'?æ{ê>7Ş#?İ'?¼ı>¡ı¿¤¿ç?»I@<¶?}n?cæP?
 V“>vl]?è]??)®g?D
-œ?+í/?,ˆÅ?ÌXğ½Y˜E?Â–S¿7Á?®ïÊ?ƒ–Ü>¢,@×>µ&?Ä¾>Í¥é?“û™?¸5°?Vâ?eÈ£?K,?.½@¿¢İd>0Wı>ÌP?½ıT??ôiA¿ü\ì?«4Ä?"«5?l;T=¿óŞ?„ñ¨?4@À²9¼‘¯ ?—:?œk,À²§?DâJ>s…"?|Å4?ÇA?¿‘¿*œ`Bm.f.6.0.weight_biasJ€:?Ñf?(£Ö>Õã?ç)s?FĞ•¾òö?~œ?µÖ?dJ?µîÀ¾V	?ô@Ç=B¡®½zh?>F @[¢‚?ÅÔs?Wµ>¤Ğ!¾b?X†À<.­%>±İ~¿Ãª¾èìE?T‹7?²B¿CÚm¿ã$Í>­†?Ú\š½z¢Ã>p¿#?mˆƒ¾R*=Ç™-?^©?-º%?uÇ ?š a½!¬I?÷Ğ>B³[?"ƒ°>Wÿ½ÕäN¿v“b>^š½=³íZ?Ù'f?õ³†>ÎÕ7?Ü¤?98>”~?ï“¾DŠ @|«—¾2Ùh?g€¾K’Å?ˆOõ>^^+?…ï2?äBX?úìœ?hØ?¤?WY?KMË?^­2>Š’?’C<?!;?_¥?šâ5?Ä­?ŠÎà¾X É>ƒÆ#?Êˆ?äb¾è‹½} ¬?ø]Ï=­oê>Š?Â@ÏF?¾tÇ¾ˆÉ?SÆ ?Q¨¤?±=N?;­¾*Bval_90J       *Bval_104J        ZÃ
+œ?+í/?,ˆÅ?ÌXğ½Y˜E?Â–S¿7Á?®ïÊ?ƒ–Ü>¢,@×>µ&?Ä¾>Í¥é?“û™?¸5°?Vâ?eÈ£?K,?.½@¿¢İd>0Wı>ÌP?½ıT??ôiA¿ü\ì?«4Ä?"«5?l;T=¿óŞ?„ñ¨?4@À²9¼‘¯ ?—:?œk,À²§?DâJ>s…"?|Å4?ÇA?¿‘¿*œ`Bm.f.6.0.weight_biasJ€:?Ñf?(£Ö>Õã?ç)s?FĞ•¾òö?~œ?µÖ?dJ?µîÀ¾V	?ô@Ç=B¡®½zh?>F @[¢‚?ÅÔs?Wµ>¤Ğ!¾b?X†À<.­%>±İ~¿Ãª¾èìE?T‹7?²B¿CÚm¿ã$Í>­†?Ú\š½z¢Ã>p¿#?mˆƒ¾R*=Ç™-?^©?-º%?uÇ ?š a½!¬I?÷Ğ>B³[?"ƒ°>Wÿ½ÕäN¿v“b>^š½=³íZ?Ù'f?õ³†>ÎÕ7?Ü¤?98>”~?ï“¾DŠ @|«—¾2Ùh?g€¾K’Å?ˆOõ>^^+?…ï2?äBX?úìœ?hØ?¤?WY?KMË?^­2>Š’?’C<?!;?_¥?šâ5?Ä­?ŠÎà¾X É>ƒÆ#?Êˆ?äb¾è‹½} ¬?ø]Ï=­oê>Š?Â@ÏF?¾tÇ¾ˆÉ?SÆ ?Q¨¤?±=N?;­¾*Bval_90J       *Bval_91J       *Bval_104J        *Bval_105J       ZÃ
 x
 
 
@@ -2718,13 +2770,13 @@ V“>vl]?è]??)®g?D
 /pkg.torch.export.graph_signature.InputSpec.kind
 USER_INPUT"=
 5pkg.torch.export.graph_signature.InputSpec.persistentNone"&
-!pkg.torch.onnx.original_node_namexbz
-y
-
-
-"?
-0pkg.torch.export.graph_signature.OutputSpec.kindUSER_OUTPUT"(
-!pkg.torch.onnx.original_node_namesubj(
+!pkg.torch.onnx.original_node_namexb€
+y
+
+
+"?
+0pkg.torch.export.graph_signature.OutputSpec.kindUSER_OUTPUT"*
+!pkg.torch.onnx.original_node_namestackj(
 m.f.0.0.weight
 
 
@@ -2854,8 +2906,12 @@ $pkg.onnxscript.optimizer.folded_from['val_95', 'val_96', 'val_97']j!
 val_90
 
 
-j
+j
+val_91
+ j
 val_104
+ j
+val_105
  j#
 getitem
 
@@ -2991,8 +3047,32 @@ getitem_18
 select_1
 
 
-‚Ş
-0pkg.torch.export.ExportedProgram.graph_signature©
+j
+sub
+
+
+j
+select_2
+
+
+j
+select_3
+
+
+j
+sub_1
+
+
+j
+val_107
+
+
+j
+val_109
+
+
+‚à
+0pkg.torch.export.ExportedProgram.graph_signature«
 # inputs
 p_m_f_0_0_weight: PARAMETER target='m.f.0.0.weight'
 p_m_f_0_1_weight: PARAMETER target='m.f.0.1.weight'
@@ -3043,7 +3123,7 @@ b_m_f_6_1_num_batches_tracked: BUFFER target='m.f.6.1.num_batches_tracked' persi
 x: USER_INPUT
 
 # outputs
-sub: USER_OUTPUT
+stack: USER_OUTPUT
 ‚8
 2pkg.torch.export.ExportedProgram.range_constraints{}B
  
