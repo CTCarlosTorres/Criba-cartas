@@ -3,7 +3,7 @@ const C='criba-img-1',D='criba-datos-1',MAX=1500;
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET')return;
-if((u.hostname==='assets.tcgdex.net'||u.hostname==='images.carddex.dev')&&r.destination==='image')e.respondWith(img(r,e));
+if(u.hostname==='assets.tcgdex.net'&&r.destination==='image')e.respondWith(img(r,e));
 else if(u.origin===location.origin&&/\/datos\/[^/]+$/.test(u.pathname)&&u.searchParams.has('v'))e.respondWith(dato(r,u))});
 async function img(r,e){const c=await caches.open(C).catch(()=>null),h=c&&await c.match(r.url);if(h)return h;
 let p;try{p=await fetch(r.url,{mode:'cors',credentials:'omit'})}catch{return fetch(r)}
