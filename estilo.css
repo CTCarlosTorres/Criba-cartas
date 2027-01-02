@@ -176,3 +176,4 @@ h1{font-family:Dela,Figtree,sans-serif;font-weight:400;font-size:clamp(28px,7.4v
 .hoja .bol img~b{color:#fff!important}.peg[aria-pressed]{background:none;display:block}.hoja .peg img{position:static;width:100%;height:auto;aspect-ratio:auto}
 .conbg .va{background:#1b255959;color:#fff!important}
 .pie small a{display:inline;padding:0}
+#seZ .cam{position:relative}.selRh{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center}.selRh img{width:84px;height:84px;object-fit:cover;border-radius:8px}.selR .sel{background:var(--bg)}
