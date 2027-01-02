@@ -1,6 +1,6 @@
 // Compara el dibujo de una carta con la huella de las oficiales. Corre aparte para no parar la página.
 let ses,idi,I,N,D,norma;
-onmessage=async({data:m})=>{try{if(m.ini){importScripts(m.v+'ort.min.js');ort.env.wasm.numThreads=1;ort.env.wasm.wasmPaths={mjs:m.v+'ort-motor.js',wasm:m.v+'ort-motor.wasm'};ort.env.logLevel='error';
+onmessage=async({data:m})=>{try{if(m.ini){importScripts(m.v+'ort.min.js');ort.env.wasm.numThreads=self.crossOriginIsolated&&m.h||1;ort.env.wasm.wasmPaths={mjs:m.v+'ort-motor.js',wasm:m.v+'ort-motor.wasm'};ort.env.logLevel='error';
 const[a,b]=await Promise.all([fetch(m.v+'dibujo.onnx'),fetch(m.bin)].map(p=>p.then(r=>{if(!r.ok)throw Error('red');return r.arrayBuffer()})));
 I=new Int8Array(b);D=m.d;N=I.length/D;norma=new Float32Array(N);for(let i=0,k=0;i<N;i++){let s=0;for(let j=0;j<D;j++,k++)s+=I[k]*I[k];norma[i]=1/Math.sqrt(s)}
 ses=await ort.InferenceSession.create(new Uint8Array(a),{executionProviders:['wasm'],graphOptimizationLevel:'all'});idi=fetch(m.v+'idioma.onnx').then(r=>r.ok?r.arrayBuffer():0).then(x=>x&&ort.InferenceSession.create(new Uint8Array(x),{executionProviders:['wasm']})).catch(()=>0);postMessage({id:m.id,ok:1});return}

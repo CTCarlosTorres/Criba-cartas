@@ -3,6 +3,8 @@ const C='criba-img-1',D='criba-datos-1',MAX=1500;
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET')return;
+// página aislada: así el navegador deja usar varios núcleos a la vez para reconocer los dibujos
+if(r.mode==='navigate'&&u.origin===location.origin)return e.respondWith(fetch(r).then(p=>{if(!p.ok||p.type==='opaqueredirect')return p;const h=new Headers(p.headers);h.set('Cross-Origin-Embedder-Policy','credentialless');h.set('Cross-Origin-Opener-Policy','same-origin');return new Response(p.body,{status:p.status,statusText:p.statusText,headers:h})}));
 if(u.hostname==='assets.tcgdex.net'&&r.destination==='image')e.respondWith(img(r,e));
 else if(u.origin===location.origin&&/\/datos\/[^/]+$/.test(u.pathname)&&u.searchParams.has('v'))e.respondWith(dato(r,u))});
 async function img(r,e){const c=await caches.open(C).catch(()=>null),h=c&&await c.match(r.url);if(h)return h;
