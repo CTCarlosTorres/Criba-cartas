@@ -11,7 +11,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Holoteca","url":"https://ctcarlostorres.github.io/Criba-cartas/","description":"Haz una foto a tus cartas Pokémon y averigua cuáles son y cuánto valen. Lleva tu álbum por idiomas y mira qué te falta de cada colección. Gratis.","applicationCategory":"UtilitiesApplication","operatingSystem":"Cualquiera con navegador","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
 <meta name="theme-color" content="#dfe6ff">
 <link rel="preconnect" href="https://assets.tcgdex.net"><link rel="preconnect" href="https://api.tcgdex.net" crossorigin><link rel="preload" href="f/dela.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="f/figtree.woff2" as="font" type="font/woff2" crossorigin><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-192.png">
-<link rel="stylesheet" href="estilo.css?v=7f5ed206">
+<link rel="stylesheet" href="estilo.css?v=2960ab97">
 <style>#bcl,#sM,.fb,.comp,.it:has(#cl),.it:has(#clp){display:none!important}</style>
 </head>
 <body>
@@ -73,10 +73,10 @@
 </main>
 <nav class="abajo" aria-label="Menú"><a href="#/colecciones" data-t="col"><svg class="i" aria-hidden="true"><use href="#i-col"/></svg><span>Colecciones</span></a><a href="#/deseos" data-t="deseos"><svg class="i" aria-hidden="true"><use href="#i-des"/></svg><span>Deseos</span></a><a href="#/escanear" data-t="fotos" class=cen><svg class="i" aria-hidden="true"><use href="#i-cam"/></svg><span>Escanear</span></a><a href="#/album" data-t="album"><svg class="i" aria-hidden="true"><use href="#i-alb"/></svg><span>Mi álbum</span></a><a href="#/comprar" data-t="compra"><svg class="i" aria-hidden="true"><use href="#i-com"/></svg><span>Comprar</span></a></nav>
 <footer class="pie"><div class="w"><div class="cols"><div><h2>Tus cartas</h2><ul><li><a href="#/escanear">Escanear una carta</a></li><li><a href="#/album">Mi álbum</a></li><li><a href="#/deseos">Lista de deseos</a></li><li><a href="#/comprar">Dónde comprar</a></li></ul></div><div><h2>Colecciones</h2><ul><li><a href="colecciones/">Todas las listas</a></li><li><a href="colecciones/dominio-delta/">Dominio Delta</a></li><li><a href="colecciones/celebracion-30-aniversario/">30.º Aniversario</a></li><li><a href="colecciones/evoluciones-prismaticas/">Evoluciones Prismáticas</a></li></ul></div><div><h2>Guías</h2><ul><li><a href="guias/como-saber-si-una-carta-pokemon-es-falsa/">Detectar falsas</a></li><li><a href="guias/cuanto-vale-una-carta-pokemon/">Cuánto vale</a></li><li><a href="guias/estado-de-las-cartas-pokemon/">Estado de las cartas</a></li></ul></div><div><h2>Sobre la web</h2><ul><li><a href="privacidad/">Privacidad</a></li><li><a href="https://github.com/CTCarlosTorres/Criba-cartas">Código y licencias</a></li></ul></div></div><small>Una foto no puede garantizar que algo sea auténtico. Página de aficionado, sin relación con The Pokémon Company, Nintendo ni las tiendas enlazadas. Datos e imágenes de cartas: <a href="https://tcgdex.dev" style="display:inline;padding:0">TCGdex</a> y <a href="https://carddex.dev">CardDex</a> (data by CardDex).</small></div></footer>
-<script src="motor.js?v=aff8cea3"></script>
+<script src="motor.js?v=2e80763c"></script>
 <script src="album.js?v=27936eee"></script>
 <script src="montar.js?v=f130d8e7"></script>
-<script src="sellado.js?v=486da678"></script>
+<script src="sellado.js?v=3d24ea56"></script>
 <script src="cuenta.js?v=539e8d92"></script>
 <script>
 {
@@ -345,4 +345,4 @@ c?.use?.('db').then(d=>{db=d;Album.conecta(d);d?.collection('pruebas').onSnapsho
 
 </html>
 
-<script>{const V='b449cec7',mira=async()=>{try{const n=(await(await fetch('version.json',{cache:'no-store'})).json()).v;if(n===V||document.getElementById('nv'))return;const ir=()=>location.replace(location.pathname+'?v='+n+location.hash);let ya='';try{ya=sessionStorage.criba_v;sessionStorage.criba_v=n}catch{}const libre=document.getElementById('out').hidden&&!document.querySelector('dialog[open]')&&!document.getElementById('go').disabled&&Date.now()-T0<8000;if(libre&&ya!==n)return ir();const d=document.createElement('div');d.id='nv';d.setAttribute('role','status');d.innerHTML='<span>Hay una versión nueva.</span><button>Actualizar</button>';d.querySelector('button').onclick=ir;document.body.append(d)}catch{}},T0=Date.now();mira();document.addEventListener('visibilitychange',()=>{if(!document.hidden)mira()})}</script>
+<script>{const V='b9af568e',mira=async()=>{try{const n=(await(await fetch('version.json',{cache:'no-store'})).json()).v;if(n===V||document.getElementById('nv'))return;const ir=()=>location.replace(location.pathname+'?v='+n+location.hash);let ya='';try{ya=sessionStorage.criba_v;sessionStorage.criba_v=n}catch{}const libre=document.getElementById('out').hidden&&!document.querySelector('dialog[open]')&&!document.getElementById('go').disabled&&Date.now()-T0<8000;if(libre&&ya!==n)return ir();const d=document.createElement('div');d.id='nv';d.setAttribute('role','status');d.innerHTML='<span>Hay una versión nueva.</span><button>Actualizar</button>';d.querySelector('button').onclick=ir;document.body.append(d)}catch{}},T0=Date.now();mira();document.addEventListener('visibilitychange',()=>{if(!document.hidden)mira()})}</script>
