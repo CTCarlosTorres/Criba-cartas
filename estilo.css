@@ -175,3 +175,4 @@ h1{font-family:Dela,Figtree,sans-serif;font-weight:400;font-size:clamp(28px,7.4v
 .poniendo .peg{pointer-events:none;opacity:.55}
 .hoja .bol img~b{color:#fff!important}.peg[aria-pressed]{background:none;display:block}.hoja .peg img{position:static;width:100%;height:auto;aspect-ratio:auto}
 .conbg .va{background:#1b255959;color:#fff!important}
+.pie small a{display:inline;padding:0}
